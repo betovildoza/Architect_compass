@@ -1,6 +1,6 @@
 {
   "basal_rules": {
-    "ignore_folders": [".quarantine"],
+    "ignore_folders": [".agent_work"],
     "ignore_files": [],
     "ignore_patterns": []
   },

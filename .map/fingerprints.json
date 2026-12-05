@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated_at": "2026-06-15 06:31:04",
-  "config_fingerprint": "4d37025e95648e9a7adf9c51dc7f172b607d648dbfd4cecf612bafe62786b9da",
+  "generated_at": "2026-11-30 00:29:11",
+  "config_fingerprint": "e9ed4353ae0fd2b37a2f23679208d3715e3674e8cbc6731fd1c79a669d80d823",
   "files": {
     "architect_compass.py": {
       "fingerprint": "ea633eceb01e0eb48d45c9294b156191e109781dff2f19ca7d98cb7138542971",
@@ -65,7 +65,7 @@
     },
     "cli_roadmap.html": {
       "fingerprint": "3abdcb393ef52294985ea1a46df98ff71a15da7361b664e443a6ab474a855a98",
-      "scanner_tier": "html-regex",
+      "scanner_tier": "tree-sitter-pack",
       "outbound_targets": [],
       "inbound_patterns": [],
       "tech_scores": {},

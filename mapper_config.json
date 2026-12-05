@@ -151,7 +151,7 @@
     ]
   },
   "graph": {
-    "_unify_external_nodes_note": "PARCIAL: fallback para URLs dinamicas/variables no capturadas por NET-022 (URLs literales). Completar con SEM-020.",
+    "_unify_external_nodes_note": "PARCIAL: fallback para URLs dinamicas/variables no capturadas por NET-022 (URLs literales).",
     "unify_external_nodes": [
       "fetch",
       "anthropic",

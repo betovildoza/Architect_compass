@@ -1,11 +1,11 @@
 {
   "version": "1.1",
-  "generated_at": "2026-06-12T07:14:07+00:00",
+  "generated_at": "2026-11-30T03:29:25+00:00",
   "project_name": "Architect_compass",
   "stats": {
-    "files_scanned": 35,
-    "files_with_symbols": 33,
-    "functions": 310,
+    "files_scanned": 36,
+    "files_with_symbols": 34,
+    "functions": 317,
     "classes": 21,
     "warnings": 0
   },
@@ -19,10 +19,10 @@
             "project_root"
           ],
           "decorators": [],
-          "line": 106,
+          "line": 108,
           "range": [
-            106,
-            157
+            108,
+            159
           ],
           "async": false
         },
@@ -33,10 +33,10 @@
             "local_cfg"
           ],
           "decorators": [],
-          "line": 160,
+          "line": 162,
           "range": [
-            160,
-            189
+            162,
+            191
           ],
           "async": false
         },
@@ -47,10 +47,10 @@
             "rules"
           ],
           "decorators": [],
-          "line": 196,
+          "line": 198,
           "range": [
-            196,
-            230
+            198,
+            232
           ],
           "async": false
         },
@@ -60,10 +60,10 @@
             "node"
           ],
           "decorators": [],
-          "line": 237,
+          "line": 239,
           "range": [
-            237,
-            256
+            239,
+            258
           ],
           "async": false
         },
@@ -73,10 +73,10 @@
             "func"
           ],
           "decorators": [],
-          "line": 259,
+          "line": 261,
           "range": [
-            259,
-            273
+            261,
+            275
           ],
           "async": false
         },
@@ -86,10 +86,10 @@
             "node"
           ],
           "decorators": [],
-          "line": 276,
+          "line": 278,
           "range": [
-            276,
-            284
+            278,
+            286
           ],
           "async": false
         },
@@ -99,10 +99,10 @@
             "node"
           ],
           "decorators": [],
-          "line": 287,
+          "line": 289,
           "range": [
-            287,
-            312
+            289,
+            314
           ],
           "async": false
         },
@@ -113,10 +113,10 @@
             "rel_path"
           ],
           "decorators": [],
-          "line": 315,
+          "line": 317,
           "range": [
-            315,
-            382
+            317,
+            384
           ],
           "async": false
         },
@@ -126,10 +126,10 @@
             "raw"
           ],
           "decorators": [],
-          "line": 466,
+          "line": 468,
           "range": [
-            466,
-            497
+            468,
+            499
           ],
           "async": false
         },
@@ -140,10 +140,10 @@
             "index"
           ],
           "decorators": [],
-          "line": 500,
+          "line": 502,
           "range": [
-            500,
-            501
+            502,
+            503
           ],
           "async": false
         },
@@ -153,10 +153,10 @@
             "val"
           ],
           "decorators": [],
-          "line": 504,
+          "line": 506,
           "range": [
-            504,
-            524
+            506,
+            526
           ],
           "async": false
         },
@@ -167,10 +167,10 @@
             "rel_path"
           ],
           "decorators": [],
-          "line": 527,
+          "line": 529,
           "range": [
-            527,
-            664
+            529,
+            666
           ],
           "async": false
         },
@@ -180,10 +180,10 @@
             "raw"
           ],
           "decorators": [],
-          "line": 708,
+          "line": 710,
           "range": [
-            708,
-            738
+            710,
+            740
           ],
           "async": false
         },
@@ -194,10 +194,10 @@
             "index"
           ],
           "decorators": [],
-          "line": 741,
+          "line": 743,
           "range": [
-            741,
-            742
+            743,
+            744
           ],
           "async": false
         },
@@ -207,10 +207,10 @@
             "val"
           ],
           "decorators": [],
-          "line": 745,
+          "line": 747,
           "range": [
-            745,
-            764
+            747,
+            766
           ],
           "async": false
         },
@@ -220,10 +220,10 @@
             "source"
           ],
           "decorators": [],
-          "line": 767,
+          "line": 769,
           "range": [
-            767,
-            799
+            769,
+            801
           ],
           "async": false
         },
@@ -234,10 +234,10 @@
             "rel_path"
           ],
           "decorators": [],
-          "line": 802,
+          "line": 804,
           "range": [
-            802,
-            887
+            804,
+            889
           ],
           "async": false
         },
@@ -247,10 +247,10 @@
             "ext"
           ],
           "decorators": [],
-          "line": 894,
+          "line": 896,
           "range": [
-            894,
-            902
+            896,
+            904
           ],
           "async": false
         },
@@ -262,10 +262,10 @@
             "ext"
           ],
           "decorators": [],
-          "line": 905,
+          "line": 907,
           "range": [
-            905,
-            922
+            907,
+            924
           ],
           "async": false
         },
@@ -276,10 +276,10 @@
             "rel_posix"
           ],
           "decorators": [],
-          "line": 925,
+          "line": 927,
           "range": [
-            925,
-            956
+            927,
+            958
           ],
           "async": false
         },
@@ -290,10 +290,10 @@
             "verbose"
           ],
           "decorators": [],
-          "line": 959,
+          "line": 961,
           "range": [
-            959,
-            1005
+            961,
+            1007
           ],
           "async": false
         },
@@ -303,10 +303,10 @@
             "argv"
           ],
           "decorators": [],
-          "line": 1008,
+          "line": 1010,
           "range": [
-            1008,
-            1061
+            1010,
+            1063
           ],
           "async": false
         }
@@ -316,92 +316,92 @@
         {
           "name": "VERSION",
           "kind": "str",
-          "line": 69
+          "line": 71
         },
         {
           "name": "_HANDLED_EXTENSIONS_BY_LANGUAGE",
           "kind": "dict",
-          "line": 74
+          "line": 76
         },
         {
           "name": "_PYTHON_EXTS",
           "kind": null,
-          "line": 80
+          "line": 82
         },
         {
           "name": "_JS_EXTS",
           "kind": null,
-          "line": 81
+          "line": 83
         },
         {
           "name": "_PHP_EXTS",
           "kind": null,
-          "line": 82
+          "line": 84
         },
         {
           "name": "_HANDLED_EXTS",
           "kind": null,
-          "line": 83
+          "line": 85
         },
         {
           "name": "_DEFAULT_IGNORE_FOLDERS",
           "kind": "set",
-          "line": 90
+          "line": 92
         },
         {
           "name": "_DEFAULT_TEXT_EXTS",
           "kind": null,
-          "line": 97
+          "line": 99
         },
         {
           "name": "_JS_STRIP_COMMENTS",
           "kind": null,
-          "line": 397
+          "line": 399
         },
         {
           "name": "_JS_FUNC_RE",
           "kind": null,
-          "line": 403
+          "line": 405
         },
         {
           "name": "_JS_ARROW_RE",
           "kind": null,
-          "line": 414
+          "line": 416
         },
         {
           "name": "_JS_FUNC_EXPR_RE",
           "kind": null,
-          "line": 431
+          "line": 433
         },
         {
           "name": "_JS_CLASS_RE",
           "kind": null,
-          "line": 444
+          "line": 446
         },
         {
           "name": "_JS_CONST_RE",
           "kind": null,
-          "line": 455
+          "line": 457
         },
         {
           "name": "_PHP_STRIP_COMMENTS",
           "kind": null,
-          "line": 671
+          "line": 673
         },
         {
           "name": "_PHP_FUNC_RE",
           "kind": null,
-          "line": 676
+          "line": 678
         },
         {
           "name": "_PHP_CLASS_RE",
           "kind": null,
-          "line": 686
+          "line": 688
         },
         {
           "name": "_PHP_CONST_RE",
           "kind": null,
-          "line": 698
+          "line": 700
         }
       ]
     },
@@ -414,10 +414,10 @@
             "args"
           ],
           "decorators": [],
-          "line": 65,
+          "line": 66,
           "range": [
-            65,
-            143
+            66,
+            144
           ],
           "async": false
         },
@@ -428,10 +428,10 @@
             "args"
           ],
           "decorators": [],
-          "line": 146,
+          "line": 147,
           "range": [
-            146,
-            163
+            147,
+            164
           ],
           "async": false
         },
@@ -441,10 +441,10 @@
             "args"
           ],
           "decorators": [],
-          "line": 166,
+          "line": 167,
           "range": [
-            166,
-            233
+            167,
+            234
           ],
           "async": false
         },
@@ -454,10 +454,10 @@
             "args"
           ],
           "decorators": [],
-          "line": 236,
+          "line": 237,
           "range": [
-            236,
-            275
+            237,
+            276
           ],
           "async": false
         },
@@ -467,10 +467,10 @@
             "args"
           ],
           "decorators": [],
-          "line": 278,
+          "line": 279,
           "range": [
-            278,
-            356
+            279,
+            357
           ],
           "async": false
         },
@@ -480,10 +480,10 @@
             "atlas"
           ],
           "decorators": [],
-          "line": 359,
+          "line": 360,
           "range": [
-            359,
-            387
+            360,
+            388
           ],
           "async": false
         },
@@ -493,10 +493,10 @@
             "atlas"
           ],
           "decorators": [],
-          "line": 390,
+          "line": 391,
           "range": [
-            390,
-            393
+            391,
+            394
           ],
           "async": false
         },
@@ -506,10 +506,10 @@
             "args"
           ],
           "decorators": [],
-          "line": 400,
+          "line": 401,
           "range": [
-            400,
-            406
+            401,
+            407
           ],
           "async": false
         },
@@ -519,10 +519,10 @@
             "args"
           ],
           "decorators": [],
-          "line": 409,
+          "line": 410,
           "range": [
-            409,
-            413
+            410,
+            414
           ],
           "async": false
         },
@@ -533,10 +533,10 @@
             "root"
           ],
           "decorators": [],
-          "line": 416,
+          "line": 417,
           "range": [
-            416,
-            420
+            417,
+            421
           ],
           "async": false
         },
@@ -546,10 +546,10 @@
             "msg"
           ],
           "decorators": [],
-          "line": 423,
+          "line": 424,
           "range": [
-            423,
-            424
+            424,
+            425
           ],
           "async": false
         },
@@ -562,10 +562,10 @@
             "verbose"
           ],
           "decorators": [],
-          "line": 427,
+          "line": 428,
           "range": [
-            427,
-            435
+            428,
+            436
           ],
           "async": false
         },
@@ -575,10 +575,10 @@
             "parser"
           ],
           "decorators": [],
-          "line": 442,
+          "line": 443,
           "range": [
-            442,
-            463
+            443,
+            464
           ],
           "async": false
         },
@@ -586,10 +586,10 @@
           "name": "_make_parser",
           "args": [],
           "decorators": [],
-          "line": 480,
+          "line": 481,
           "range": [
-            480,
-            573
+            481,
+            578
           ],
           "async": false
         },
@@ -599,10 +599,10 @@
             "argv"
           ],
           "decorators": [],
-          "line": 576,
+          "line": 581,
           "range": [
-            576,
-            603
+            581,
+            610
           ],
           "async": false
         },
@@ -612,10 +612,10 @@
             "argv"
           ],
           "decorators": [],
-          "line": 610,
+          "line": 617,
           "range": [
-            610,
-            626
+            617,
+            633
           ],
           "async": false
         },
@@ -625,10 +625,10 @@
             "argv"
           ],
           "decorators": [],
-          "line": 629,
+          "line": 636,
           "range": [
-            629,
-            633
+            636,
+            640
           ],
           "async": false
         },
@@ -638,10 +638,10 @@
             "argv"
           ],
           "decorators": [],
-          "line": 636,
+          "line": 643,
           "range": [
-            636,
-            640
+            643,
+            647
           ],
           "async": false
         }
@@ -661,19 +661,19 @@
                 "message"
               ],
               "decorators": [],
-              "line": 474,
+              "line": 475,
               "range": [
-                474,
-                477
+                475,
+                478
               ],
               "async": false
             }
           ],
           "init_args": [],
-          "line": 466,
+          "line": 467,
           "range": [
-            466,
-            477
+            467,
+            478
           ]
         }
       ],
@@ -974,6 +974,71 @@
         }
       ],
       "constants": []
+    },
+    "compass/comment_filter.py": {
+      "language": "python",
+      "functions": [
+        {
+          "name": "_comment_class",
+          "args": [
+            "language"
+          ],
+          "decorators": [],
+          "line": 79,
+          "range": [
+            79,
+            84
+          ],
+          "async": false
+        },
+        {
+          "name": "_blank_run",
+          "args": [
+            "text",
+            "start",
+            "end"
+          ],
+          "decorators": [],
+          "line": 87,
+          "range": [
+            87,
+            90
+          ],
+          "async": false
+        },
+        {
+          "name": "strip_comments",
+          "args": [
+            "text",
+            "language"
+          ],
+          "decorators": [],
+          "line": 93,
+          "range": [
+            93,
+            178
+          ],
+          "async": false
+        }
+      ],
+      "classes": [],
+      "constants": [
+        {
+          "name": "_COMMENT_SYNTAX",
+          "kind": "dict",
+          "line": 40
+        },
+        {
+          "name": "_STRING_QUOTES",
+          "kind": "dict",
+          "line": 54
+        },
+        {
+          "name": "_LANG_TO_COMMENT_CLASS",
+          "kind": "dict",
+          "line": 65
+        }
+      ]
     },
     "compass/config_loader.py": {
       "language": "python",
@@ -1378,9 +1443,14 @@
           "line": 42
         },
         {
+          "name": "HTML_BEARING_EXTENSIONS",
+          "kind": "set",
+          "line": 58
+        },
+        {
           "name": "DEFAULT_ORPHAN_PATTERNS",
           "kind": "dict",
-          "line": 55
+          "line": 68
         }
       ]
     },
@@ -2452,13 +2522,14 @@
                 "raw",
                 "language",
                 "source_abs",
-                "unify_lower"
+                "unify_lower",
+                "resolve_language"
               ],
               "decorators": [],
               "line": 212,
               "range": [
                 212,
-                317
+                327
               ],
               "async": false
             },
@@ -2470,10 +2541,10 @@
                 "language"
               ],
               "decorators": [],
-              "line": 319,
+              "line": 329,
               "range": [
-                319,
-                390
+                329,
+                400
               ],
               "async": false
             },
@@ -2484,10 +2555,10 @@
                 "rel_path"
               ],
               "decorators": [],
-              "line": 392,
+              "line": 402,
               "range": [
-                392,
-                397
+                402,
+                407
               ],
               "async": false
             },
@@ -2498,10 +2569,10 @@
                 "rel_path"
               ],
               "decorators": [],
-              "line": 399,
+              "line": 409,
               "range": [
-                399,
-                419
+                409,
+                429
               ],
               "async": false
             },
@@ -2514,10 +2585,10 @@
                 "is_service"
               ],
               "decorators": [],
-              "line": 421,
+              "line": 431,
               "range": [
-                421,
-                442
+                431,
+                452
               ],
               "async": false
             },
@@ -2529,10 +2600,10 @@
                 "language"
               ],
               "decorators": [],
-              "line": 444,
+              "line": 454,
               "range": [
-                444,
-                470
+                454,
+                480
               ],
               "async": false
             },
@@ -2544,10 +2615,10 @@
                 "language"
               ],
               "decorators": [],
-              "line": 472,
+              "line": 482,
               "range": [
-                472,
-                489
+                482,
+                499
               ],
               "async": false
             },
@@ -2558,10 +2629,10 @@
                 "tgt"
               ],
               "decorators": [],
-              "line": 491,
+              "line": 501,
               "range": [
-                491,
-                507
+                501,
+                517
               ],
               "async": false
             },
@@ -2575,10 +2646,10 @@
                 "edge_type"
               ],
               "decorators": [],
-              "line": 509,
+              "line": 519,
               "range": [
-                509,
-                517
+                519,
+                527
               ],
               "async": false
             },
@@ -2591,10 +2662,10 @@
                 "tier"
               ],
               "decorators": [],
-              "line": 519,
+              "line": 529,
               "range": [
-                519,
-                537
+                529,
+                547
               ],
               "async": false
             }
@@ -2603,7 +2674,7 @@
           "line": 150,
           "range": [
             150,
-            537
+            547
           ]
         }
       ],
@@ -3306,13 +3377,40 @@
     },
     "compass/scan_worker.py": {
       "language": "python",
-      "functions": [],
+      "functions": [
+        {
+          "name": "_as_markup_item",
+          "args": [
+            "item"
+          ],
+          "decorators": [],
+          "line": 36,
+          "range": [
+            36,
+            45
+          ],
+          "async": false
+        }
+      ],
       "classes": [
         {
           "name": "ScanWorkerMixin",
           "bases": [],
           "decorators": [],
           "methods": [
+            {
+              "name": "_html_bearing_exts",
+              "args": [
+                "self"
+              ],
+              "decorators": [],
+              "line": 51,
+              "range": [
+                51,
+                65
+              ],
+              "async": false
+            },
             {
               "name": "_scan_file",
               "args": [
@@ -3328,10 +3426,10 @@
                 "compiled_ignore_outbound"
               ],
               "decorators": [],
-              "line": 29,
+              "line": 67,
               "range": [
-                29,
-                165
+                67,
+                226
               ],
               "async": false
             },
@@ -3344,23 +3442,29 @@
                 "tech_scores"
               ],
               "decorators": [],
-              "line": 167,
+              "line": 228,
               "range": [
-                167,
-                241
+                228,
+                302
               ],
               "async": false
             }
           ],
           "init_args": [],
-          "line": 26,
+          "line": 48,
           "range": [
-            26,
-            241
+            48,
+            302
           ]
         }
       ],
-      "constants": []
+      "constants": [
+        {
+          "name": "_MARKUP_PREFIX",
+          "kind": "str",
+          "line": 33
+        }
+      ]
     },
     "compass/stack_detector.py": {
       "language": "python",
@@ -4314,9 +4418,14 @@
       "classes": [],
       "constants": [
         {
+          "name": "__version__",
+          "kind": "str",
+          "line": 17
+        },
+        {
           "name": "__all__",
           "kind": "list",
-          "line": 19
+          "line": 24
         }
       ]
     },
@@ -4469,10 +4578,10 @@
             "content"
           ],
           "decorators": [],
-          "line": 44,
+          "line": 45,
           "range": [
-            44,
-            52
+            45,
+            53
           ],
           "async": false
         }
@@ -4492,10 +4601,10 @@
                 "config"
               ],
               "decorators": [],
-              "line": 58,
+              "line": 59,
               "range": [
-                58,
-                67
+                59,
+                68
               ],
               "async": false
             },
@@ -4506,10 +4615,10 @@
                 "file_path"
               ],
               "decorators": [],
-              "line": 69,
+              "line": 70,
               "range": [
-                69,
-                84
+                70,
+                87
               ],
               "async": false
             },
@@ -4520,10 +4629,10 @@
                 "data"
               ],
               "decorators": [],
-              "line": 86,
+              "line": 89,
               "range": [
-                86,
-                93
+                89,
+                101
               ],
               "async": false
             },
@@ -4536,10 +4645,10 @@
                 "out"
               ],
               "decorators": [],
-              "line": 95,
+              "line": 103,
               "range": [
-                95,
-                104
+                103,
+                112
               ],
               "async": false
             }
@@ -4547,10 +4656,10 @@
           "init_args": [
             "config"
           ],
-          "line": 55,
+          "line": 56,
           "range": [
-            55,
-            104
+            56,
+            112
           ]
         }
       ],
@@ -4558,12 +4667,12 @@
         {
           "name": "_CSS_EDGE",
           "kind": "str",
-          "line": 31
+          "line": 32
         },
         {
           "name": "_CSS_IMPORT_RE",
           "kind": null,
-          "line": 36
+          "line": 37
         }
       ]
     },
@@ -4585,10 +4694,10 @@
                 "config"
               ],
               "decorators": [],
-              "line": 85,
+              "line": 86,
               "range": [
-                85,
-                107
+                86,
+                108
               ],
               "async": false
             },
@@ -4599,10 +4708,10 @@
                 "file_path"
               ],
               "decorators": [],
-              "line": 109,
+              "line": 110,
               "range": [
-                109,
-                135
+                110,
+                141
               ],
               "async": false
             }
@@ -4610,10 +4719,10 @@
           "init_args": [
             "config"
           ],
-          "line": 78,
+          "line": 79,
           "range": [
-            78,
-            135
+            79,
+            141
           ]
         }
       ],
@@ -4621,12 +4730,12 @@
         {
           "name": "_HTML_ATTR_PATTERNS",
           "kind": "list",
-          "line": 45
+          "line": 46
         },
         {
           "name": "_SCRIPT_BLOCK_RE",
           "kind": null,
-          "line": 72
+          "line": 73
         }
       ]
     },
@@ -4648,10 +4757,10 @@
                 "config"
               ],
               "decorators": [],
-              "line": 44,
+              "line": 45,
               "range": [
-                44,
-                62
+                45,
+                63
               ],
               "async": false
             },
@@ -4662,10 +4771,10 @@
                 "file_path"
               ],
               "decorators": [],
-              "line": 64,
+              "line": 65,
               "range": [
-                64,
-                77
+                65,
+                78
               ],
               "async": false
             },
@@ -4678,10 +4787,10 @@
               "decorators": [
                 "@staticmethod"
               ],
-              "line": 81,
+              "line": 82,
               "range": [
-                81,
-                82
+                82,
+                83
               ],
               "async": false
             },
@@ -4694,10 +4803,10 @@
                 "out"
               ],
               "decorators": [],
-              "line": 84,
+              "line": 85,
               "range": [
-                84,
-                88
+                85,
+                95
               ],
               "async": false
             },
@@ -4710,10 +4819,10 @@
                 "out"
               ],
               "decorators": [],
-              "line": 90,
+              "line": 97,
               "range": [
-                90,
-                117
+                97,
+                124
               ],
               "async": false
             },
@@ -4726,10 +4835,10 @@
               "decorators": [
                 "@staticmethod"
               ],
-              "line": 120,
+              "line": 127,
               "range": [
-                120,
-                126
+                127,
+                133
               ],
               "async": false
             },
@@ -4742,10 +4851,10 @@
                 "src"
               ],
               "decorators": [],
-              "line": 128,
+              "line": 135,
               "range": [
-                128,
-                144
+                135,
+                151
               ],
               "async": false
             },
@@ -4757,10 +4866,10 @@
                 "src"
               ],
               "decorators": [],
-              "line": 146,
+              "line": 153,
               "range": [
-                146,
-                151
+                153,
+                158
               ],
               "async": false
             },
@@ -4772,10 +4881,10 @@
                 "out"
               ],
               "decorators": [],
-              "line": 153,
+              "line": 160,
               "range": [
-                153,
-                163
+                160,
+                174
               ],
               "async": false
             }
@@ -4783,10 +4892,10 @@
           "init_args": [
             "config"
           ],
-          "line": 41,
+          "line": 42,
           "range": [
-            41,
-            163
+            42,
+            174
           ]
         }
       ],
@@ -4794,12 +4903,12 @@
         {
           "name": "_TAG_ATTR_EDGE",
           "kind": "dict",
-          "line": 26
+          "line": 27
         },
         {
           "name": "_INLINE_FETCH_RE",
           "kind": null,
-          "line": 38
+          "line": 39
         }
       ]
     },
@@ -4999,10 +5108,10 @@
             "content"
           ],
           "decorators": [],
-          "line": 67,
+          "line": 68,
           "range": [
-            67,
-            86
+            68,
+            87
           ],
           "async": false
         },
@@ -5013,10 +5122,10 @@
             "levels"
           ],
           "decorators": [],
-          "line": 89,
+          "line": 90,
           "range": [
-            89,
-            100
+            90,
+            101
           ],
           "async": false
         },
@@ -5027,10 +5136,10 @@
             "file_path"
           ],
           "decorators": [],
-          "line": 103,
+          "line": 104,
           "range": [
-            103,
-            130
+            104,
+            131
           ],
           "async": false
         },
@@ -5042,10 +5151,10 @@
             "loader_specs"
           ],
           "decorators": [],
-          "line": 150,
+          "line": 151,
           "range": [
-            150,
-            183
+            151,
+            184
           ],
           "async": false
         }
@@ -5066,13 +5175,14 @@
                 "http_regex",
                 "loader_regex",
                 "loader_edge_map",
-                "loader_specs"
+                "loader_specs",
+                "language"
               ],
               "decorators": [],
-              "line": 196,
+              "line": 197,
               "range": [
-                196,
-                227
+                197,
+                232
               ],
               "async": false
             },
@@ -5084,10 +5194,10 @@
               "decorators": [
                 "@staticmethod"
               ],
-              "line": 230,
+              "line": 235,
               "range": [
-                230,
-                243
+                235,
+                248
               ],
               "async": false
             },
@@ -5098,10 +5208,10 @@
                 "file_path"
               ],
               "decorators": [],
-              "line": 245,
+              "line": 250,
               "range": [
-                245,
-                303
+                250,
+                314
               ],
               "async": false
             }
@@ -5111,12 +5221,13 @@
             "http_regex",
             "loader_regex",
             "loader_edge_map",
-            "loader_specs"
+            "loader_specs",
+            "language"
           ],
-          "line": 186,
+          "line": 187,
           "range": [
-            186,
-            303
+            187,
+            314
           ]
         }
       ],
@@ -5124,32 +5235,32 @@
         {
           "name": "_URL_LITERAL_RE",
           "kind": null,
-          "line": 34
+          "line": 35
         },
         {
           "name": "_PHP_VAR_ASSIGN_RE",
           "kind": null,
-          "line": 54
+          "line": 55
         },
         {
           "name": "_PHP_REQUIRE_VAR_RE",
           "kind": null,
-          "line": 61
+          "line": 62
         },
         {
           "name": "php_require_var_sentinels",
           "kind": null,
-          "line": 138
+          "line": 139
         },
         {
           "name": "_PHP_ARRAY_LITERAL_RE",
           "kind": null,
-          "line": 144
+          "line": 145
         },
         {
           "name": "_PHP_STRING_ITEM_RE",
           "kind": null,
-          "line": 147
+          "line": 148
         }
       ]
     },
@@ -5160,10 +5271,10 @@
           "name": "_get_language_pack",
           "args": [],
           "decorators": [],
-          "line": 86,
+          "line": 97,
           "range": [
-            86,
-            108
+            97,
+            124
           ],
           "async": false
         },
@@ -5171,10 +5282,10 @@
           "name": "reset_pack_cache",
           "args": [],
           "decorators": [],
-          "line": 111,
+          "line": 127,
           "range": [
-            111,
-            115
+            127,
+            131
           ],
           "async": false
         },
@@ -5185,10 +5296,10 @@
             "language"
           ],
           "decorators": [],
-          "line": 131,
+          "line": 147,
           "range": [
-            131,
-            202
+            147,
+            225
           ],
           "async": false
         }
@@ -5210,10 +5321,10 @@
                 "config"
               ],
               "decorators": [],
-              "line": 218,
+              "line": 241,
               "range": [
-                218,
-                249
+                241,
+                272
               ],
               "async": false
             },
@@ -5224,10 +5335,10 @@
                 "file_path"
               ],
               "decorators": [],
-              "line": 251,
+              "line": 274,
               "range": [
-                251,
-                311
+                274,
+                339
               ],
               "async": false
             },
@@ -5240,10 +5351,10 @@
                 "out"
               ],
               "decorators": [],
-              "line": 313,
+              "line": 341,
               "range": [
-                313,
-                323
+                341,
+                351
               ],
               "async": false
             },
@@ -5256,10 +5367,10 @@
                 "out"
               ],
               "decorators": [],
-              "line": 325,
+              "line": 353,
               "range": [
-                325,
-                350
+                353,
+                378
               ],
               "async": false
             },
@@ -5272,10 +5383,10 @@
               "decorators": [
                 "@staticmethod"
               ],
-              "line": 353,
+              "line": 381,
               "range": [
-                353,
-                356
+                381,
+                384
               ],
               "async": false
             },
@@ -5287,10 +5398,10 @@
               "decorators": [
                 "@staticmethod"
               ],
-              "line": 359,
+              "line": 387,
               "range": [
-                359,
-                363
+                387,
+                391
               ],
               "async": false
             },
@@ -5302,10 +5413,10 @@
                 "source_bytes"
               ],
               "decorators": [],
-              "line": 365,
+              "line": 393,
               "range": [
-                365,
-                375
+                393,
+                403
               ],
               "async": false
             },
@@ -5317,10 +5428,10 @@
                 "source_bytes"
               ],
               "decorators": [],
-              "line": 377,
+              "line": 405,
               "range": [
-                377,
-                403
+                405,
+                431
               ],
               "async": false
             }
@@ -5330,10 +5441,10 @@
             "language",
             "config"
           ],
-          "line": 205,
+          "line": 228,
           "range": [
-            205,
-            403
+            228,
+            431
           ]
         }
       ],
@@ -5341,37 +5452,37 @@
         {
           "name": "_URL_LITERAL_RE",
           "kind": null,
-          "line": 55
+          "line": 66
         },
         {
           "name": "_NODE_TYPE_EDGE",
           "kind": "dict",
-          "line": 61
+          "line": 72
         },
         {
           "name": "_NODE_TYPES_BY_LANGUAGE",
           "kind": null,
-          "line": 72
+          "line": 83
         },
         {
           "name": "_JS_FAMILY",
           "kind": "set",
-          "line": 77
+          "line": 88
         },
         {
           "name": "_PACK_MODULE",
           "kind": "NoneType",
-          "line": 82
+          "line": 93
         },
         {
           "name": "_PACK_RESOLVED",
           "kind": "bool",
-          "line": 83
+          "line": 94
         },
         {
           "name": "_PACK_LANG_ALIAS",
           "kind": "dict",
-          "line": 120
+          "line": 136
         }
       ]
     },
@@ -5430,7 +5541,33 @@
           "line": 97,
           "range": [
             97,
-            179
+            171
+          ],
+          "async": false
+        },
+        {
+          "name": "_html_scanner",
+          "args": [
+            "config"
+          ],
+          "decorators": [],
+          "line": 174,
+          "range": [
+            174,
+            185
+          ],
+          "async": false
+        },
+        {
+          "name": "get_markup_scanner",
+          "args": [
+            "config"
+          ],
+          "decorators": [],
+          "line": 188,
+          "range": [
+            188,
+            208
           ],
           "async": false
         },
@@ -5441,10 +5578,10 @@
             "config"
           ],
           "decorators": [],
-          "line": 182,
+          "line": 211,
           "range": [
-            182,
-            209
+            211,
+            238
           ],
           "async": false
         },
@@ -5455,10 +5592,10 @@
             "target_language"
           ],
           "decorators": [],
-          "line": 212,
+          "line": 241,
           "range": [
-            212,
-            234
+            241,
+            263
           ],
           "async": false
         },
@@ -5466,10 +5603,10 @@
           "name": "languages_without_scanner",
           "args": [],
           "decorators": [],
-          "line": 237,
+          "line": 266,
           "range": [
-            237,
-            242
+            266,
+            271
           ],
           "async": false
         },
@@ -5477,10 +5614,10 @@
           "name": "active_scanner_tiers",
           "args": [],
           "decorators": [],
-          "line": 245,
+          "line": 274,
           "range": [
-            245,
-            251
+            274,
+            280
           ],
           "async": false
         },
@@ -5490,10 +5627,10 @@
             "language"
           ],
           "decorators": [],
-          "line": 254,
+          "line": 283,
           "range": [
-            254,
-            259
+            283,
+            288
           ],
           "async": false
         },
@@ -5501,10 +5638,10 @@
           "name": "reset_cache",
           "args": [],
           "decorators": [],
-          "line": 262,
+          "line": 291,
           "range": [
-            262,
-            274
+            291,
+            303
           ],
           "async": false
         }
@@ -5534,12 +5671,12 @@
         {
           "name": "__all__",
           "kind": "list",
-          "line": 277
+          "line": 306
         }
       ]
     }
   },
   "warnings": [],
-  "elapsed_seconds": 0.193,
-  "symbols_tier": "regex"
+  "elapsed_seconds": 0.172,
+  "symbols_tier": "tree-sitter (enriquecido)"
 }
