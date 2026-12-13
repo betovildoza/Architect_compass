@@ -236,7 +236,7 @@ Por eso `Orphans: 0` no quiere decir que todo conecta: lo suelto está en `ambig
 Compass marca como entry point:
 
 - un `.py` con `if __name__ == "__main__":`;
-- un `.py` que levanta un servidor con `waitress.serve`, `uvicorn.run` o `hypercorn.run` (gunicorn no se reconoce);
+- un `.py` que levanta un servidor con `waitress.serve`, `uvicorn.run` o `hypercorn.run`, con más de un argumento (gunicorn no se reconoce; ver [Límites conocidos](#límites-conocidos));
 - un script que lanza un `.bat` o un `.sh` de la raíz del proyecto;
 - lo que declara el `package.json` de la raíz en `main`, `bin` o `scripts.start`;
 - `index.php`, `index.html` o `index.htm` de la raíz;
@@ -408,6 +408,7 @@ Está implementado, y nadie lo vio en el grafo de una corrida sobre un proyecto 
 | Los archivos que delatan el stack, como `next.config.js` o `tailwind.config.ts`, se dibujan como nodos sueltos, y el stack detectado puede no ser el del proyecto. | | FIX041 |
 | Un comentario o un docstring que nombra un servidor, como `waitress.serve(`, marca el archivo como entry point. | | WEB-039 |
 | gunicorn no se reconoce como servidor, así que el archivo que lo levanta no es entry point por eso. | Declararlo en `dynamic_deps` si queda suelto. | TST008 |
+| Un servidor arrancado con un solo argumento, como `waitress.serve(app)` o `uvicorn.run(app)`, no marca su archivo como entry point. | Declararlo en `dynamic_deps` si queda suelto. | FIX054 |
 | Una referencia a un archivo dentro de una carpeta ignorada dibuja un nodo que no existe en el mapa, como uno de `.next/`. | | GHOST-063 |
 | Una ruta absoluta de Windows en un `require` de PHP puede dibujar una carpeta como nodo. | | FIX040 |
 | `require_once __DIR__ . '/y.php'` no da arista con el lector regex en Python anterior a 3.13. | Leer PHP con tree-sitter. | FIX037 |
