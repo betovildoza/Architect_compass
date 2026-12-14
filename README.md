@@ -4,14 +4,14 @@
 [![Platform](https://img.shields.io/badge/Platform-Windows-lightgrey?style=flat-square&logo=github&logoColor=white)](https://github.com/betovildoza/Architect_Compass)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 [![Stack-Agnostic](https://img.shields.io/badge/Stack-Agnostic-orange?style=flat-square&logo=atom&logoColor=white)](https://github.com/betovildoza/Architect_Compass)
-[![No Install](https://img.shields.io/badge/No%20Install-Required-2ecc71?style=flat-square&logo=checkmarx&logoColor=white)](https://github.com/betovildoza/Architect_Compass)
+[![Requisitos](https://img.shields.io/badge/Requisitos-requirements.txt-2ecc71?style=flat-square&logo=python&logoColor=white)](#requisitos-e-instalación)
 [![Análisis 100% local](https://img.shields.io/badge/An%C3%A1lisis-100%25%20local-2F5D50?style=flat-square)](#límites-conocidos)
 [![Nube: no usa](https://img.shields.io/badge/Nube-no%20usa-2F5D50?style=flat-square)](#límites-conocidos)
 [![Tu código no sale de tu PC](https://img.shields.io/badge/Tu%20c%C3%B3digo-no%20sale%20de%20tu%20PC-2F5D50?style=flat-square)](#límites-conocidos)
 
 **Escanea un repo y mapea las relaciones entre sus archivos y los símbolos que define cada uno, para que un architect se oriente en el código sin leer cada línea.** La salud estructural del repo, con sus huérfanos y su puntaje, sale como consecuencia de ese mapa.
 
-Compass corre en local, lee el código y no lo modifica: el análisis no usa servicios en la nube, y todo lo que genera va a una carpeta `.map/` dentro del proyecto escaneado. Lo único que sale a internet es el visor `graph.html`, que baja la librería con la que dibuja (ver [Límites conocidos](#límites-conocidos)).
+Compass corre en local, lee el código y no lo modifica: el análisis no usa servicios en la nube, y todo lo que genera va a una carpeta `.map/` dentro del proyecto escaneado. Lo que sale a internet es la primera bajada de las grammars de tree-sitter, desde GitHub, una sola vez por versión (ver [Requisitos e instalación](#requisitos-e-instalación)), y el visor `graph.html`, que baja la librería con la que dibuja (ver [Límites conocidos](#límites-conocidos)). Ninguna de las dos manda tu código.
 
 ---
 
@@ -31,34 +31,37 @@ Con ese mapa se responden las preguntas de orientación: por dónde empiezo a le
 - **Arista:** una referencia de un archivo a otro que Compass encontró en el código, con su tipo: `import`, `require`, `include`, `src`, `href`, `fetch`, `load`, entre otros.
 - **Entry point:** un archivo por donde entra la ejecución, aunque nadie lo importe: un script con `if __name__ == "__main__":`, el `index.php` de la raíz, una plantilla de WordPress.
 - **Tier de un archivo:** `connected`, `ambiguous`, `orphan` o `dynamic` (ver [Los tiers de un archivo](#los-tiers-de-un-archivo)).
-- **Lector:** cada lenguaje se lee con el mejor lector disponible. Python, con el módulo `ast` de la librería estándar. PHP, JavaScript, TypeScript, HTML y CSS, con tree-sitter si está instalado, y si no con expresiones regulares. Sin tree-sitter Compass funciona igual, con menos precisión.
+- **Lector:** cada lenguaje se lee con su lector. Python, con el módulo `ast` de la librería estándar. PHP, JavaScript, TypeScript, HTML y CSS, con tree-sitter, y con expresiones regulares solo si la config lo apaga en ese lenguaje con `language_grammars` (ver [Apagar tree-sitter en un lenguaje](#apagar-tree-sitter-en-un-lenguaje)). Ruby, Go, Rust y Java, con los patrones regex que sume la config (ver [Qué conecta Compass](#qué-conecta-compass)).
 
 ---
 
 ## Requisitos e instalación
 
-- **Python 3.11 o 3.13.** Son las versiones con las que se usa Compass; otras no están probadas (ver [Límites conocidos](#límites-conocidos) para 3.14). Es lo único obligatorio: el análisis usa solo la librería estándar.
-- **`rich`, opcional:** la barra de progreso y la tabla del resumen final. Sin `rich`, la salida es texto plano.
-
-  ```bash
-  pip install -r requirements.txt
-  ```
-
-- **tree-sitter, opcional:** el lector por defecto de PHP, JavaScript, TypeScript, HTML y CSS cuando está instalado. Lee lo que el lector regex pierde: imports en varias líneas, `export … from`, `import()` dinámico, y en `symbols.json` suma `kind`, `range` y `signature`.
-
-  ```bash
-  pip install "tree-sitter>=0.25.2,<0.26" "tree-sitter-language-pack>=1.4,<2.0"
-  ```
-
-  Respetá los topes: una `tree-sitter-language-pack` 2.x cambia la interfaz, y Compass cae a regex sin avisar.
-
-Las dos dependencias opcionales se instalan en el mismo intérprete con el que corrés Compass: si están en otro, Compass no las encuentra y no avisa.
+- **Python 3.11 o 3.13.** Son las versiones con las que se usa Compass; otras no están probadas (ver [Límites conocidos](#límites-conocidos) para 3.14).
+- **`rich` y tree-sitter, obligatorios.** `rich` dibuja la barra de progreso y la tabla del resumen final. tree-sitter, con `tree-sitter-language-pack`, es el lector de PHP, JavaScript, TypeScript, HTML y CSS: lee lo que un lector regex pierde, como los imports en varias líneas, `export … from` y el `import()` dinámico, y en `symbols.json` suma `kind`, `range` y `signature`. Los dos, con sus topes de versión, están en `requirements.txt`.
 
 Compass no se instala como paquete: se clona en una carpeta de herramientas y se corre desde ahí.
 
 ```bash
 git clone https://github.com/betovildoza/Architect_Compass <carpeta-de-compass>
 ```
+
+Las dependencias se instalan en el intérprete con el que corrés Compass, desde la carpeta de Compass:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+En Windows conviene un entorno virtual `.venv` dentro de la carpeta de Compass, que es el que usa `compass.bat` (ver [En Windows: `compass.bat`](#en-windows-compassbat)). Se crea y se llena así, desde la carpeta de Compass:
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+Si al intérprete que corre Compass le falta una dependencia, Compass no corre: sale con `3`, dice qué falta y da el comando para instalarla en ese Python.
+
+`tree-sitter-language-pack` no trae las grammars adentro: las baja de los releases de `github.com/xberg-io/tree-sitter-language-pack` la primera vez que se usan, y las guarda en la caché del usuario, en Windows en `%LOCALAPPDATA%\tree-sitter-language-pack\v<versión>\` y en Linux en `~/.cache/tree-sitter-language-pack/v<versión>/`. Por eso la primera corrida necesita red; mientras baja, Compass lo avisa y muestra una barra con la grammar en curso. Sin red, Compass sale con `3` y da el comando para bajarlas.
 
 Trae `mapper_config.json`, la config de base, lista para usar. No hace falta configurar nada para la primera corrida.
 
@@ -78,7 +81,7 @@ O con la ruta del proyecto explícita, desde cualquier carpeta:
 python <carpeta-de-compass>/compass.py scan <proyecto>
 ```
 
-Si instalaste `rich` y tree-sitter en un entorno virtual, corré `compass.py` con el intérprete de ese entorno: con otro `python`, Compass no los encuentra, lee con regex y muestra el resumen sin tabla. En Windows, con el entorno en `.venv` dentro de la carpeta de Compass:
+Corré `compass.py` con el intérprete en el que instalaste las dependencias: con otro `python` que no las tenga, Compass sale con `3` y da el comando para instalarlas en ese Python. En Windows, con el entorno en `.venv` dentro de la carpeta de Compass:
 
 ```powershell
 <carpeta-de-compass>\.venv\Scripts\python.exe <carpeta-de-compass>\compass.py scan <proyecto>
@@ -108,11 +111,11 @@ Si instalaste `rich` y tree-sitter en un entorno virtual, corré `compass.py` co
 | `--no-history` | `scan` | No guarda la corrida en `.map/history/`. |
 | `--stdout` | `symbols` | Imprime el JSON en vez de escribirlo. Para que salga solo el JSON, sumale `-q` y no uses `-v`. |
 | `-v`, `--verbose` | todos | Más detalle, y el stack trace si algo falla. |
-| `-q`, `--quiet` | todos | Apaga la barra de progreso y el resumen final. El resumen de texto que `scan` imprime antes se ve igual (ver [Límites conocidos](#límites-conocidos)). |
+| `-q`, `--quiet` | todos | Apaga los encabezados, las barras de progreso, el aviso de la bajada de grammars y lo que cada subcomando imprime al final. No apaga los errores, ni lo que `scan` imprime aparte: el aviso de la config local y el resumen de texto (ver [Límites conocidos](#límites-conocidos)). |
 
-Códigos de salida: `0` si terminó bien; `1` si la ruta del proyecto no existe, si la de `-c` no existe (`scan`), o si `compass graph` no encuentra o no puede leer las salidas de un `scan`; `2` si la línea de comandos está mal escrita o el análisis falló; `130` si se corta con Ctrl+C. Una línea de comandos mal escrita imprime también la ayuda.
+Códigos de salida: `0` si terminó bien; `1` si la ruta del proyecto no existe, si la de `-c` no existe (`scan`), o si `compass graph` no encuentra o no puede leer las salidas de un `scan`; `2` si la línea de comandos está mal escrita o el análisis falló; `3` si al Python que corre Compass le falta una dependencia o una grammar de tree-sitter, con cualquier subcomando y no con `--help` ni `--version`; `130` si se corta con Ctrl+C. Una línea de comandos mal escrita imprime también la ayuda.
 
-`architect_compass.py` y `architect_symbols.py` se conservan para los scripts que ya los llaman: el primero equivale a `compass scan`, y el segundo, corrido suelto, hace lo de `compass symbols` con sus propias opciones (`--root`, `--output`, `--stdout`, `-v`) y sin `symbols_tier`.
+`architect_compass.py` y `architect_symbols.py` se conservan para los scripts que ya los llaman: el primero equivale a `compass scan`, y el segundo, corrido suelto, hace lo de `compass symbols` con sus propias opciones (`--root`, `--output`, `--stdout`, `-v`) y sin `symbols_tier`. Corrido suelto, además, `architect_symbols.py` no verifica las dependencias: no sale con `3`, y sin tree-sitter lee JavaScript, TypeScript y PHP con expresiones regulares, sin avisar.
 
 ### En Windows: `compass.bat`
 
@@ -123,7 +126,7 @@ compass scan
 compass symbols
 ```
 
-`compass.bat` usa el `python` del sistema. Si `rich` y tree-sitter están solo en un entorno virtual, por el lanzador Compass lee con regex y muestra el resumen sin tabla; lo del lector solo lo dice `audit.scanner_tiers` de `atlas.json`. Para tenerlos, instalalos en el `python` del sistema o llamá a `compass.py` con el intérprete del entorno.
+`compass.bat` elige el intérprete en este orden: el `.venv` de la carpeta de Compass; si no está, `venv` en la misma carpeta; y si no hay ninguno, el primer `python` del `PATH` que no sea el alias de Windows Store (`WindowsApps`). Sin ningún Python, avisa y sale con `9009`. Git Bash lo muestra como `49`. Si el intérprete que eligió no tiene las dependencias, Compass sale con `3` y da el comando para instalarlas en él.
 
 ### En Linux, macOS o Git Bash
 
@@ -137,10 +140,12 @@ No hay lanzador: se llama a `compass.py` con el intérprete, como arriba, o con 
 
 | Valor | Lector |
 |---|---|
-| `ast` | el módulo `ast` de Python. Python da siempre este valor, así que no sirve para saber si tree-sitter estaba: mirá otro lenguaje del proyecto. |
+| `ast` | el módulo `ast` de Python. Python da siempre este valor. |
 | `tree-sitter`, `tree-sitter-pack` | tree-sitter |
 | `regex`, `html-regex` | expresiones regulares |
 | `none` | ninguno: ese lenguaje no dio aristas, y `audit.warnings` lo avisa con `Sin scanner disponible` |
+
+En PHP, JavaScript, TypeScript, HTML y CSS, `regex`, `html-regex` y `none` salen solo cuando la config apaga tree-sitter en ese lenguaje con `language_grammars`, y el resumen de la consola lo avisa (ver [El resumen de la consola](#el-resumen-de-la-consola)).
 
 `compass symbols` lo dice en la consola y en `symbols.json` § `symbols_tier`.
 
@@ -271,16 +276,12 @@ Los pesos están en `mapper_config.json` § `scoring_weights.health_weights`, y 
 
 ### El resumen de la consola
 
-![Salida de compass scan en la consola, sin rich](capturas/resumen-scan.jpg)
-
 ![Salida de compass scan y compass symbols con rich: Health Score y las tablas de resumen](capturas/resumen-scan-rich.jpg)
 
 Al terminar, `compass scan` imprime dos bloques:
 
-1. **Un resumen de texto:** la salud estructural, el puntaje con su desglose, los ciclos, las referencias filtradas, la diferencia con la corrida anterior, los avisos de la config (`CONFIG WARNINGS`) y, si la salud estructural es baja, una sugerencia. Se ve igual con `rich` o sin él.
-2. **Las cifras de la corrida:** el puntaje, la salud estructural, los archivos, los huérfanos, los ciclos, los externos y las aristas dibujadas, y dónde quedaron las salidas. Con `rich` es una tabla con colores, con la barra de progreso arriba. Sin `rich` son líneas de texto, como en la captura.
-
-Las cifras cuentan `Orphans` y no `Ambiguous`, que es lo que `graph.html` dibuja suelto: para ver los sueltos, mirá `atlas.json` § `ambiguous` o el grafo.
+1. **Un resumen de texto:** la salud estructural, el puntaje con su desglose, los ciclos, las referencias filtradas, la diferencia con la corrida anterior, los avisos de la config (`CONFIG WARNINGS`) y, si la salud estructural es baja, una sugerencia.
+2. **Las cifras de la corrida:** una tabla con colores, con la barra de progreso arriba, que da el puntaje, la salud estructural, los archivos, los huérfanos (`Orphans`), los sueltos (`Ambiguous`), los ciclos, los externos y las aristas dibujadas, y abajo dónde quedaron las salidas. `Ambiguous` sale en amarillo si hay alguno y nunca en rojo, porque un `ambiguous` no es un huérfano (ver [Los tiers de un archivo](#los-tiers-de-un-archivo)). Si la config apaga tree-sitter en un lenguaje con `language_grammars`, debajo de la tabla sale un aviso en amarillo con los lenguajes que se leyeron con regex y los que quedaron sin lector.
 
 ---
 
@@ -438,7 +439,7 @@ Está implementado, y nadie lo vio en el grafo de una corrida sobre un proyecto 
 | `compass graph` tampoco dibuja los nodos `ambiguous`, y usa los valores por defecto del dibujo, no los de `graph.*` de la config. | Para el grafo completo, `compass scan`. | FIX047 |
 | `-c` se acepta en `symbols`, `init` y `graph`, y no hace nada. | Para `symbols`, la config se lee de `.map/compass.local.json`. | FIX048 |
 | `-q` no silencia el resumen de texto de `scan`. | | CLI-015b |
-| El resumen de la consola cuenta `Orphans` y no `Ambiguous`, y no avisa qué lenguajes se leyeron con regex. | Mirar `atlas.json` § `ambiguous` y § `audit.scanner_tiers`. | UXI001 |
+| Algunos avisos de error de la carga de la config y de los archivos de `.map/` salen por stdout. | Leerlos en la salida estándar. | CLI-015b |
 | `compass symbols --stdout` mezcla el encabezado con el JSON, y la ayuda describe `-o` como carpeta cuando es el archivo. | `--stdout -q`. | FIX036 |
 | `symbols.json` deja fuera, sin nombrarlos, los archivos que no definen símbolos. | Comparar `stats.files_scanned` con `stats.files_with_symbols`. | FEA004 |
 | `symbols.json` no lista los ids, las clases ni los selectores de HTML y CSS. | | FEA001 |
@@ -454,9 +455,8 @@ Está implementado, y nadie lo vio en el grafo de una corrida sobre un proyecto 
 
 | Qué pasa | Qué hacer hoy | Ticket |
 |---|---|---|
-| `compass.bat` usa el `python` del sistema: si tree-sitter y `rich` están solo en un entorno virtual, Compass lee con regex y muestra el resumen sin tabla, sin avisar. | Instalarlos en el `python` del sistema, o llamar a `compass.py` con el intérprete del entorno, y mirar `audit.scanner_tiers`. | DEP001 |
 | Con el repo en el `PATH` de Linux, macOS o Git Bash, la carpeta `compass/` tapa al lanzador. | Llamar a `compass.py` con el intérprete. | PKG-053 |
-| Una `tree-sitter-language-pack` 2.x hace caer a regex sin aviso. | Respetar los topes de [Requisitos e instalación](#requisitos-e-instalación). | TST004 |
+| Con una `tree-sitter-language-pack` 2.x Compass no corre: sale con `3` y pide la versión dentro de los topes de `requirements.txt`. | Instalar la versión de los topes con `python -m pip install -r requirements.txt` (ver [Requisitos e instalación](#requisitos-e-instalación)). | TST004 |
 | Con Python 3.14 el lector de Python puede fallar: usa `ast.Str`, que Python 3.14 quitó del módulo `ast`. No se probó. | Usar 3.11 o 3.13. | |
 
 ---

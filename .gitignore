@@ -7,6 +7,5 @@ __pycache__/
 history/
 
 .agent_work/*
-#volver a ignorar antes del commit 
 CLAUDE.md
 _documentos/

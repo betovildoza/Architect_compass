@@ -1,0 +1,2 @@
+# cmd.exe puede fallar al buscar una etiqueta en un .bat con finales LF.
+*.bat text eol=crlf
