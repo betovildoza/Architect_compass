@@ -1,11 +1,11 @@
 {
-    "generated_at": "2026-11-30 00:29:10",
+    "generated_at": "2026-12-23 20:13:57",
     "project_name": "Architect_compass",
     "identities": [
         {
             "tech": "AI-Agent-Framework",
-            "confidence": 38,
-            "files": 38,
+            "confidence": 39,
+            "files": 39,
             "source": "stack_markers"
         }
     ],
@@ -13,10 +13,10 @@
         "": "AI-Agent-Framework"
     },
     "summary": {
-        "total_files": 38,
-        "relevant_files": 24,
-        "scanned_files": 0,
-        "reused_from_cache": 38
+        "total_files": 39,
+        "relevant_files": 27,
+        "scanned_files": 39,
+        "reused_from_cache": 0
     },
     "connectivity": {
         "inbound": [],
@@ -32,13 +32,17 @@
             "compass/cli.py -> compass/cli_ui.py",
             "compass/cli.py -> compass/cli_ui.py",
             "compass/cli.py -> compass/cli_ui.py",
+            "compass/cli.py -> compass/cli_ui.py",
+            "compass/cli.py -> compass/cli_ui.py",
+            "compass/cli.py -> compass/requirements_check.py",
+            "compass/cli.py -> compass/requirements_check.py",
             "compass/cli.py -> compass/core.py",
             "compass/cli.py -> compass/template_io.py",
             "compass/cli.py -> compass/template_io.py",
             "compass/cli.py -> compass/template_io.py",
             "compass/cli.py -> compass/graph_emitter.py",
             "compass/cli.py -> architect_symbols.py",
-            "compass/cli.py -> compass/symbols_treesitter.py",
+            "compass/cli_ui.py -> compass/defaults.py",
             "compass/cli_ui.py -> [EXTERNAL:rich]",
             "compass/cli_ui.py -> [EXTERNAL:rich]",
             "compass/cli_ui.py -> [EXTERNAL:rich]",
@@ -46,6 +50,13 @@
             "compass/cli_ui.py -> [EXTERNAL:rich]",
             "compass/cli_ui.py -> [EXTERNAL:rich]",
             "compass/cli_ui.py -> [EXTERNAL:rich]",
+            "compass/cli_ui.py -> [EXTERNAL:rich]",
+            "compass/cli_ui.py -> [EXTERNAL:rich]",
+            "compass/config_loader.py -> compass/config_schema.py",
+            "compass/config_loader.py -> compass/config_schema.py",
+            "compass/config_loader.py -> compass/config_schema.py",
+            "compass/config_loader.py -> compass/config_schema.py",
+            "compass/config_loader.py -> compass/config_schema.py",
             "compass/config_loader.py -> compass/template_io.py",
             "compass/config_loader.py -> compass/template_io.py",
             "compass/consolidator.py -> compass/stdlib_filter.py",
@@ -60,7 +71,6 @@
             "compass/core.py -> compass/scan_worker.py",
             "compass/core.py -> compass/scanners/base.py",
             "compass/core.py -> compass/stack_detector.py",
-            "compass/core.py -> compass/template_io.py",
             "compass/core.py -> compass/template_io.py",
             "compass/core.py -> compass/template_io.py",
             "compass/core.py -> compass/template_io.py",
@@ -103,6 +113,9 @@
             "compass/pipeline.py -> compass/defaults.py",
             "compass/pipeline.py -> compass/orphan_classifier.py",
             "compass/pipeline.py -> compass/orphan_classifier.py",
+            "compass/requirements_check.py -> compass/defaults.py",
+            "compass/requirements_check.py -> compass/scanners/treesitter.py",
+            "compass/requirements_check.py -> compass/scanners/treesitter.py",
             "compass/scan_worker.py -> compass/scanners/__init__.py",
             "compass/scan_worker.py -> compass/scanners/__init__.py",
             "compass/scan_worker.py -> compass/scanners/__init__.py",
@@ -110,6 +123,13 @@
             "compass/scan_worker.py -> compass/defaults.py",
             "compass/scan_worker.py -> compass/pipeline.py",
             "compass/symbols_treesitter.py -> compass/scanners/treesitter.py",
+            "compass/template_io.py -> compass/config_schema.py",
+            "compass/validation.py -> compass/config_schema.py",
+            "compass/validation.py -> compass/config_schema.py",
+            "compass/validation.py -> compass/config_schema.py",
+            "compass/validation.py -> compass/config_schema.py",
+            "compass/validation.py -> compass/config_schema.py",
+            "compass/validation.py -> compass/template_io.py",
             "compass/__init__.py -> compass/core.py",
             "compass/__init__.py -> compass/stack_detector.py",
             "compass/__init__.py -> compass/stack_detector.py",
@@ -156,10 +176,9 @@
         ]
     },
     "audit": {
-        "structural_health": 63.16,
+        "structural_health": 69.23,
         "warnings": [],
         "scanner_tiers": {
-            "html": "tree-sitter-pack",
             "python": "ast"
         }
     },
@@ -200,11 +219,6 @@
                     "@@LOADER@@path_literal@@LOADER@@\".map/mapper_config.json"
                 ]
             }
-        },
-        "cli_roadmap.html": {
-            "stack": "AI-Agent-Framework",
-            "tier": "ambiguous",
-            "reason": "no_inbound_no_entry_point"
         },
         "compass.py": {
             "stack": "AI-Agent-Framework",
@@ -249,12 +263,13 @@
                     "__future__:annotations",
                     "fnmatch",
                     "os",
-                    "re",
                     "pathlib:Path",
                     "typing:Any",
                     "typing:Callable",
                     "typing:Dict",
-                    "typing:Optional"
+                    "typing:List",
+                    "typing:Optional",
+                    "typing:Tuple"
                 ]
             }
         },
@@ -267,8 +282,21 @@
             "tier": "connected",
             "metadata": {
                 "calls": [
+                    "__future__:annotations",
                     "hashlib",
-                    "json"
+                    "json",
+                    "pathlib:Path",
+                    "typing:Any"
+                ]
+            }
+        },
+        "compass/config_schema.py": {
+            "stack": "AI-Agent-Framework",
+            "tier": "connected",
+            "metadata": {
+                "calls": [
+                    "__future__:annotations",
+                    "typing:NamedTuple"
                 ]
             }
         },
@@ -414,6 +442,24 @@
                 ]
             }
         },
+        "compass/requirements_check.py": {
+            "stack": "AI-Agent-Framework",
+            "tier": "connected",
+            "metadata": {
+                "calls": [
+                    "__future__:annotations",
+                    "importlib.util",
+                    "sys",
+                    "dataclasses:dataclass",
+                    "dataclasses:field",
+                    "pathlib:Path",
+                    "typing:Callable",
+                    "typing:List",
+                    "typing:Optional",
+                    "typing:Set"
+                ]
+            }
+        },
         "compass/scan_worker.py": {
             "stack": "AI-Agent-Framework",
             "tier": "connected",
@@ -462,7 +508,9 @@
             "tier": "connected",
             "metadata": {
                 "calls": [
-                    "json"
+                    "__future__:annotations",
+                    "json",
+                    "pathlib:Path"
                 ]
             }
         },
@@ -565,9 +613,7 @@
         }
     },
     "orphans": [],
-    "ambiguous": [
-        "cli_roadmap.html"
-    ],
+    "ambiguous": [],
     "entry_points": [
         "architect_compass.py",
         "architect_symbols.py",
@@ -607,10 +653,14 @@
                 "architect_symbols.py",
                 "compass/cli.py",
                 "compass/cli_ui.py",
+                "compass/config_loader.py",
+                "compass/config_schema.py",
                 "compass/consolidator.py",
                 "compass/graph_emitter.py",
                 "compass/metrics.py",
+                "compass/requirements_check.py",
                 "compass/symbols_treesitter.py",
+                "compass/template_io.py",
                 "compass/validation.py"
             ],
             "abc:ABC": [
@@ -630,6 +680,12 @@
             ],
             "collections:Counter": [
                 "compass/stack_detector.py"
+            ],
+            "dataclasses:dataclass": [
+                "compass/requirements_check.py"
+            ],
+            "dataclasses:field": [
+                "compass/requirements_check.py"
             ],
             "datetime:datetime": [
                 "architect_symbols.py",
@@ -653,6 +709,9 @@
             ],
             "importlib": [
                 "compass/scanners/treesitter.py"
+            ],
+            "importlib.util": [
+                "compass/requirements_check.py"
             ],
             "json": [
                 "architect_symbols.py",
@@ -678,6 +737,7 @@
                 "architect_symbols.py",
                 "compass/cli.py",
                 "compass/cli_ui.py",
+                "compass/config_loader.py",
                 "compass/core.py",
                 "compass/dashboard_detector.py",
                 "compass/entry_points.py",
@@ -688,14 +748,15 @@
                 "compass/outbound_resolver.py",
                 "compass/path_resolver.py",
                 "compass/pipeline.py",
+                "compass/requirements_check.py",
                 "compass/scanners/regex_fallback.py",
                 "compass/stack_detector.py",
+                "compass/template_io.py",
                 "compass/validation.py",
                 "compass/wordpress_detector.py"
             ],
             "re": [
                 "architect_symbols.py",
-                "compass/cli_ui.py",
                 "compass/dashboard_detector.py",
                 "compass/entry_points.py",
                 "compass/framework_mounts.py",
@@ -714,6 +775,7 @@
                 "architect_symbols.py",
                 "compass.py",
                 "compass/cli.py",
+                "compass/requirements_check.py",
                 "compass/stdlib_filter.py"
             ],
             "time": [
@@ -727,10 +789,12 @@
                 "architect_symbols.py",
                 "compass/cli.py",
                 "compass/cli_ui.py",
+                "compass/config_loader.py",
                 "compass/symbols_treesitter.py"
             ],
             "typing:Callable": [
-                "compass/cli_ui.py"
+                "compass/cli_ui.py",
+                "compass/requirements_check.py"
             ],
             "typing:Dict": [
                 "architect_symbols.py",
@@ -746,20 +810,28 @@
             "typing:List": [
                 "architect_symbols.py",
                 "compass/cli.py",
+                "compass/cli_ui.py",
                 "compass/orphan_classifier.py",
+                "compass/requirements_check.py",
                 "compass/symbols_treesitter.py"
+            ],
+            "typing:NamedTuple": [
+                "compass/config_schema.py"
             ],
             "typing:Optional": [
                 "architect_symbols.py",
                 "compass/cli.py",
                 "compass/cli_ui.py",
+                "compass/requirements_check.py",
                 "compass/symbols_treesitter.py"
             ],
             "typing:Set": [
-                "compass/orphan_classifier.py"
+                "compass/orphan_classifier.py",
+                "compass/requirements_check.py"
             ],
             "typing:Tuple": [
-                "architect_symbols.py"
+                "architect_symbols.py",
+                "compass/cli_ui.py"
             ],
             "urllib.parse:urlparse": [
                 "compass/outbound_resolver.py",
@@ -770,7 +842,7 @@
     },
     "cycles": [],
     "health": {
-        "total": 98.3,
+        "total": 98.24,
         "weights": {
             "orphans": 0.4,
             "connectivity": 0.3,
@@ -784,11 +856,11 @@
         },
         "connectivity": {
             "score": 100.0,
-            "avg_inbound": 3.21,
-            "total_inbound_edges": 122
+            "avg_inbound": 3.59,
+            "total_inbound_edges": 140
         },
         "dead_exports": {
-            "score": 94.74,
+            "score": 94.87,
             "count": 2,
             "files": [
                 "architect_compass.py",
@@ -796,22 +868,38 @@
             ]
         },
         "external_deps": {
-            "score": 93.94,
-            "external_targets": 8,
-            "total_targets": 132
+            "score": 93.42,
+            "external_targets": 10,
+            "total_targets": 152
         }
     },
     "delta": {
-        "previous_generated_at": "2026-11-29 19:56:54",
+        "previous_generated_at": "2026-11-30 00:29:10",
         "files": {
-            "added": [],
-            "removed": []
+            "added": [
+                "compass/config_schema.py",
+                "compass/requirements_check.py"
+            ],
+            "removed": [
+                "cli_roadmap.html"
+            ]
         },
         "edges": {
-            "added": [],
-            "removed": [],
-            "added_count": 0,
-            "removed_count": 0
+            "added": [
+                "compass/cli.py -> compass/requirements_check.py",
+                "compass/cli_ui.py -> compass/defaults.py",
+                "compass/config_loader.py -> compass/config_schema.py",
+                "compass/requirements_check.py -> compass/defaults.py",
+                "compass/requirements_check.py -> compass/scanners/treesitter.py",
+                "compass/template_io.py -> compass/config_schema.py",
+                "compass/validation.py -> compass/config_schema.py",
+                "compass/validation.py -> compass/template_io.py"
+            ],
+            "removed": [
+                "compass/cli.py -> compass/symbols_treesitter.py"
+            ],
+            "added_count": 8,
+            "removed_count": 1
         },
         "orphans": {
             "added": [],
@@ -822,11 +910,11 @@
             "removed": []
         },
         "health_delta": {
-            "total": 0.0,
+            "total": -0.06,
             "orphans": 0.0,
             "connectivity": 0.0,
-            "dead_exports": 0.0,
-            "external_deps": 0.0
+            "dead_exports": 0.13,
+            "external_deps": -0.52
         }
     },
     "graph_filters": {
@@ -834,8 +922,8 @@
         "ignored": 0,
         "self_edge": 0,
         "ignore_outbound": 0,
-        "rendered_edges": 77,
-        "raw_edges": 132
+        "rendered_edges": 84,
+        "raw_edges": 152
     },
     "external_tiers": {
         "[EXTERNAL:rich]": "package",

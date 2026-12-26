@@ -114,44 +114,7 @@
       "extensions": [".html", ".htm", ".css"]
     }
   },
-  "scoring": {
-    "network_triggers": [
-      "http",
-      "ws://",
-      "api",
-      "localhost",
-      "fetch\\(",
-      "wp_remote_",
-      "requests\\.",
-      "axios",
-      "curl_init"
-    ],
-    "persistence_triggers": [
-      "global \\$wpdb",
-      "get_option",
-      "sql",
-      "SELECT ",
-      "INSERT INTO",
-      "fs\\.",
-      "localStorage",
-      "sessionStorage",
-      "ChromaDB",
-      "prisma",
-      "PDO",
-      "mysqli_"
-    ],
-    "identity_triggers": [
-      "Plugin Name:",
-      "export default function",
-      "def main",
-      "class ",
-      "register_rest_route",
-      "addEventListener",
-      "index\\."
-    ]
-  },
   "graph": {
-    "_unify_external_nodes_note": "PARCIAL: fallback para URLs dinamicas/variables no capturadas por NET-022 (URLs literales).",
     "unify_external_nodes": [
       "fetch",
       "anthropic",
@@ -191,14 +154,12 @@
       "cycle":    "box",
       "external": "cylinder"
     },
-    "_external_tier_colors_note": "TIER-035: color por tier semántico del external. stdlib=gris neutro (ruido), package=azul (dep instalada), service=violeta (red externa), wrapper=ámbar (HTTP wrapper custom del proyecto).",
     "external_tier_colors": {
       "stdlib":  "#9ca3af",
       "package": "#60a5fa",
       "service": "#a78bfa",
       "wrapper": "#f59e0b"
     },
-    "_external_wrappers_note": "TIER-035: nombres de funciones/identifiers que son wrappers HTTP custom del proyecto. Cuando un external promovido matchea uno de estos (por lenguaje o en 'any'), se clasifica como tier='wrapper' en vez de 'package'. Útil para apiReq/apiCall/etc.",
     "external_wrappers": {
       "any": [],
       "python": [],
@@ -206,10 +167,8 @@
       "typescript": [],
       "php": []
     },
-    "_entry_point_style_note": "GRAPH-036: estilo visual del nodo entry point (archivo ejecutable: __main__, index.php raíz, package.json main, ref desde .bat/.sh).",
     "entry_point_border_color": "#fbbf24",
     "entry_point_border_width": 4,
-    "entry_point_size_boost": 10,
     "entry_point_label_prefix": ""
   },
   "scoring_weights": {
@@ -221,7 +180,6 @@
     }
   },
   "external_include_stdlib": false,
-  "_path_functions_note": "SEM-020: funciones cuyo return-value semántico es un path conocido. El PathResolver las evalúa al ver `fn()` en una concatenación (php) o interpolación (js/php). Valor = template con tokens {theme_root}, {plugins_root}, {source_dir}. Cada token se resuelve en runtime: theme_root = dir del tema WP detectado (o project_root fallback); plugins_root = wp-content/plugins; source_dir = dir del archivo fuente.",
   "path_functions": {
     "get_template_directory_uri":    "{theme_root}",
     "get_template_directory":        "{theme_root}",
@@ -232,7 +190,6 @@
     "plugin_dir_path":               "{plugins_root}",
     "__dirname":                     "{source_dir}"
   },
-  "_loader_calls_note": "SEM-020: llamadas a funciones de carga de recursos. El scanner captura la llamada completa + el PathResolver extrae el argumento `arg` (1-based) y lo resuelve. `ext_default` se agrega si el string no termina en extensión conocida. Si `arg` es concatenación `fn() . 'literal'` o interpolación `\"$var/literal\"`, el resolver usa path_functions para evaluar la parte dinámica. Mini-S10.5: `arg: 0` = zero-arg call con path implícito (`path_template`), `path_template_with_arg` = variante cuando hay un string literal como argumento (ej. `get_header('alt')` → `header-alt.php`). `accepts_array: true` = el argumento puede ser un array literal PHP; se emite un edge por cada string del array.",
   "loader_calls": {
     "wp_enqueue_script":   { "arg": 2, "ext_default": ".js",  "language": "php", "edge_type": "enqueue" },
     "wp_enqueue_style":    { "arg": 2, "ext_default": ".css", "language": "php", "edge_type": "enqueue" },
@@ -354,7 +311,6 @@
       "name": "Python-Patterns",
       "language": "python",
       "tier": "regex_fallback",
-      "_comment": "Python usa PythonScanner (stdlib ast) para outbound — estas patterns NO se aplican al scanner primario, quedan como fallback documental. Los inbound siguen siendo útiles si algún día se agregan patterns específicas de Python (ej. @app.route). Hoy vacío porque la identidad 'Python' ya la resuelve stack_markers + StackDetector; duplicar aquí genera ruido en tech_scores (DEF-025).",
       "patterns": {
         "inbound": [],
         "outbound": []
@@ -364,7 +320,6 @@
       "name": "PHP-Patterns",
       "language": "php",
       "tier": "regex_fallback",
-      "_comment": "Outbound consolida patterns de WordPress-Development + Vanilla-Web-Stack-PHP (pre-DEF-025). Cubre: include/require literales, require __DIR__ . '/path' (PHP-inbound-019), wp_enqueue_script/style con ABSPATH/TEMPLATEPATH concatenado. EDG-023: cada pattern declara su edge_type para el label del .dot.",
       "patterns": {
         "inbound": [],
         "outbound": [
@@ -380,7 +335,6 @@
       "name": "JavaScript-Patterns",
       "language": "javascript",
       "tier": "regex_fallback",
-      "_comment": "Outbound consolida patterns de Modern-Web-Stack-JS + Vanilla-Web-Stack-JS + Tauri-Desktop-App-JS (pre-DEF-025). EDG-023: edge_type por pattern. fetch→fetch, import→import, alias Next.js→import.",
       "patterns": {
         "inbound": [],
         "outbound": [
@@ -394,7 +348,6 @@
       "name": "TypeScript-Patterns",
       "language": "typescript",
       "tier": "regex_fallback",
-      "_comment": "TypeScript usa tree-sitter-typescript cuando la grammar está disponible. Patterns regex idénticas a JavaScript-Patterns como fallback Tier 3. EDG-023: edge_type por pattern.",
       "patterns": {
         "inbound": [],
         "outbound": [
@@ -408,7 +361,6 @@
       "name": "HTML-Patterns",
       "language": "html",
       "tier": "regex_fallback",
-      "_comment": "HTML usa HtmlScanner (hardcoded, HTML-019) que extrae src/href/action/form. Esta entry queda como placeholder para override futuro vía compass.local.json (ej. proyectos con atributos custom). Outbound vacío hoy — si el usuario lo define, se suma a lo que HtmlScanner ya captura.",
       "patterns": {
         "inbound": [],
         "outbound": []

@@ -75,11 +75,10 @@
   // TIER-035 — tier semántico por external label + colores por tier.
   const EXTERNAL_TIERS = {EXTERNAL_TIERS_JSON};
   const TIER_COLORS = {TIER_COLORS_JSON};
-  // GRAPH-036 — entry points (paths posix) + style.
+  // Los entry points (rutas posix) y su estilo.
   const ENTRY_POINTS = new Set({ENTRY_POINTS_JSON});
   const EP_BORDER_COLOR = "{ENTRY_POINT_BORDER_COLOR}";
   const EP_BORDER_WIDTH = {ENTRY_POINT_BORDER_WIDTH};
-  const EP_SIZE_BOOST = {ENTRY_POINT_SIZE_BOOST};
   const EP_LABEL_PREFIX = "{ENTRY_POINT_LABEL_PREFIX}";
 
   // TIER-035 — darken helper (para borderColor por tier).
@@ -149,7 +148,7 @@
     else if (isAmbiguous){ color = "#ffc107"; borderColor = "#f39c12"; }
     else if (isOrphan)   { color = "#fff3cd"; borderColor = "#b7791f"; }
     else if (isHub)      { color = "#ffb300"; borderColor = "#a07700"; }
-    // GRAPH-036 — entry point: override borde + engordar.
+    // Un entry point que no es externo lleva su propio borde.
     if (isEntry && !isExternal) {
       borderColor = EP_BORDER_COLOR;
       borderWidth = EP_BORDER_WIDTH;
@@ -168,7 +167,7 @@
                highlight: { background: color, border: "#fff" } },
       font: { color: "#000", size: 11, face: "Arial" },
       shape: isExternal ? "ellipse" : "box",
-      size: (isHub ? 22 : 14) + (isEntry ? EP_SIZE_BOOST : 0),
+      size: isHub ? 22 : 14,
       borderWidth: borderWidth,
     };
   });

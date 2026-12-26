@@ -66,11 +66,10 @@ _DEFAULT_EXTERNAL_TIER_COLORS = {
     "wrapper": "#f59e0b",
 }
 
-# GRAPH-036 — estilo del entry point (overridable vía
-# graph.entry_point_*).
+# El estilo por defecto del entry point; un proyecto lo cambia con
+# graph.entry_point_*.
 _DEFAULT_ENTRY_POINT_BORDER_COLOR = "#fbbf24"
 _DEFAULT_ENTRY_POINT_BORDER_WIDTH = 4
-_DEFAULT_ENTRY_POINT_SIZE_BOOST = 10
 _DEFAULT_ENTRY_POINT_LABEL_PREFIX = ""
 
 # Path al template HTML (Sesión 6C — externo para mantenibilidad).
@@ -353,7 +352,7 @@ def build_graph_html(
     tier_colors.update(graph_config.get("external_tier_colors") or {})
     ext_tiers_map = dict(external_tiers or {})
 
-    # GRAPH-036 — entry point style + lista de paths.
+    # El estilo del entry point, de la config o por defecto, y la lista de sus rutas.
     ep_border_color = (
         graph_config.get("entry_point_border_color")
         or _DEFAULT_ENTRY_POINT_BORDER_COLOR
@@ -366,14 +365,6 @@ def build_graph_html(
         )
     except (TypeError, ValueError):
         ep_border_width = _DEFAULT_ENTRY_POINT_BORDER_WIDTH
-    try:
-        ep_size_boost = int(
-            graph_config.get(
-                "entry_point_size_boost", _DEFAULT_ENTRY_POINT_SIZE_BOOST
-            )
-        )
-    except (TypeError, ValueError):
-        ep_size_boost = _DEFAULT_ENTRY_POINT_SIZE_BOOST
     ep_label_prefix = str(
         graph_config.get(
             "entry_point_label_prefix", _DEFAULT_ENTRY_POINT_LABEL_PREFIX
@@ -400,7 +391,6 @@ def build_graph_html(
         "{ENTRY_POINTS_JSON}": json.dumps(entry_points_list, ensure_ascii=False),
         "{ENTRY_POINT_BORDER_COLOR}": str(ep_border_color),
         "{ENTRY_POINT_BORDER_WIDTH}": str(ep_border_width),
-        "{ENTRY_POINT_SIZE_BOOST}": str(ep_size_boost),
         "{ENTRY_POINT_LABEL_PREFIX}": ep_label_prefix,
     }
     out = template

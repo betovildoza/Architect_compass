@@ -1,12 +1,12 @@
 {
   "version": "1.1",
-  "generated_at": "2026-11-30T03:29:25+00:00",
+  "generated_at": "2026-12-23T23:16:42+00:00",
   "project_name": "Architect_compass",
   "stats": {
-    "files_scanned": 36,
-    "files_with_symbols": 34,
-    "functions": 317,
-    "classes": 21,
+    "files_scanned": 38,
+    "files_with_symbols": 36,
+    "functions": 352,
+    "classes": 22,
     "warnings": 0
   },
   "files": {
@@ -414,10 +414,10 @@
             "args"
           ],
           "decorators": [],
-          "line": 66,
+          "line": 29,
           "range": [
-            66,
-            144
+            29,
+            104
           ],
           "async": false
         },
@@ -428,10 +428,10 @@
             "args"
           ],
           "decorators": [],
-          "line": 147,
+          "line": 107,
           "range": [
-            147,
-            164
+            107,
+            118
           ],
           "async": false
         },
@@ -441,10 +441,10 @@
             "args"
           ],
           "decorators": [],
-          "line": 167,
+          "line": 121,
           "range": [
-            167,
-            234
+            121,
+            175
           ],
           "async": false
         },
@@ -454,10 +454,10 @@
             "args"
           ],
           "decorators": [],
-          "line": 237,
+          "line": 178,
           "range": [
-            237,
-            276
+            178,
+            216
           ],
           "async": false
         },
@@ -467,10 +467,10 @@
             "args"
           ],
           "decorators": [],
-          "line": 279,
+          "line": 219,
           "range": [
-            279,
-            357
+            219,
+            291
           ],
           "async": false
         },
@@ -480,10 +480,10 @@
             "atlas"
           ],
           "decorators": [],
-          "line": 360,
+          "line": 294,
           "range": [
-            360,
-            388
+            294,
+            316
           ],
           "async": false
         },
@@ -493,10 +493,10 @@
             "atlas"
           ],
           "decorators": [],
-          "line": 391,
+          "line": 319,
           "range": [
-            391,
-            394
+            319,
+            321
           ],
           "async": false
         },
@@ -506,10 +506,10 @@
             "args"
           ],
           "decorators": [],
-          "line": 401,
+          "line": 328,
           "range": [
-            401,
-            407
+            328,
+            334
           ],
           "async": false
         },
@@ -519,10 +519,10 @@
             "args"
           ],
           "decorators": [],
-          "line": 410,
+          "line": 337,
           "range": [
-            410,
-            414
+            337,
+            341
           ],
           "async": false
         },
@@ -533,10 +533,10 @@
             "root"
           ],
           "decorators": [],
-          "line": 417,
+          "line": 344,
           "range": [
-            417,
-            421
+            344,
+            348
           ],
           "async": false
         },
@@ -546,26 +546,25 @@
             "msg"
           ],
           "decorators": [],
-          "line": 424,
+          "line": 351,
           "range": [
-            424,
-            425
+            351,
+            352
           ],
           "async": false
         },
         {
           "name": "_fatal",
           "args": [
-            "console",
             "prefix",
             "exc",
             "verbose"
           ],
           "decorators": [],
-          "line": 428,
+          "line": 355,
           "range": [
-            428,
-            436
+            355,
+            362
           ],
           "async": false
         },
@@ -575,10 +574,10 @@
             "parser"
           ],
           "decorators": [],
-          "line": 443,
+          "line": 369,
           "range": [
-            443,
-            464
+            369,
+            393
           ],
           "async": false
         },
@@ -586,10 +585,10 @@
           "name": "_make_parser",
           "args": [],
           "decorators": [],
-          "line": 481,
+          "line": 403,
           "range": [
-            481,
-            578
+            403,
+            500
           ],
           "async": false
         },
@@ -599,10 +598,10 @@
             "argv"
           ],
           "decorators": [],
-          "line": 581,
+          "line": 503,
           "range": [
-            581,
-            610
+            503,
+            521
           ],
           "async": false
         },
@@ -612,10 +611,10 @@
             "argv"
           ],
           "decorators": [],
-          "line": 617,
+          "line": 528,
           "range": [
-            617,
-            633
+            528,
+            551
           ],
           "async": false
         },
@@ -625,10 +624,10 @@
             "argv"
           ],
           "decorators": [],
-          "line": 636,
+          "line": 554,
           "range": [
-            636,
-            640
+            554,
+            557
           ],
           "async": false
         },
@@ -638,10 +637,10 @@
             "argv"
           ],
           "decorators": [],
-          "line": 643,
+          "line": 560,
           "range": [
-            643,
-            647
+            560,
+            563
           ],
           "async": false
         }
@@ -661,19 +660,19 @@
                 "message"
               ],
               "decorators": [],
-              "line": 475,
+              "line": 397,
               "range": [
-                475,
-                478
+                397,
+                400
               ],
               "async": false
             }
           ],
           "init_args": [],
-          "line": 467,
+          "line": 396,
           "range": [
-            467,
-            478
+            396,
+            400
           ]
         }
       ],
@@ -686,10 +685,23 @@
           "name": "_import_rich",
           "args": [],
           "decorators": [],
-          "line": 33,
+          "line": 17,
           "range": [
-            33,
-            54
+            17,
+            39
+          ],
+          "async": false
+        },
+        {
+          "name": "esc",
+          "args": [
+            "value"
+          ],
+          "decorators": [],
+          "line": 42,
+          "range": [
+            42,
+            43
           ],
           "async": false
         },
@@ -697,13 +709,13 @@
           "name": "make_console",
           "args": [
             "quiet",
-            "force_no_rich"
+            "stderr"
           ],
           "decorators": [],
-          "line": 80,
+          "line": 46,
           "range": [
-            80,
-            90
+            46,
+            48
           ],
           "async": false
         },
@@ -716,10 +728,25 @@
             "quiet"
           ],
           "decorators": [],
-          "line": 149,
+          "line": 107,
           "range": [
-            149,
-            153
+            107,
+            110
+          ],
+          "async": false
+        },
+        {
+          "name": "download_grammars",
+          "args": [
+            "names",
+            "fetch",
+            "quiet"
+          ],
+          "decorators": [],
+          "line": 117,
+          "range": [
+            117,
+            144
           ],
           "async": false
         },
@@ -733,10 +760,26 @@
             "ignore_patterns"
           ],
           "decorators": [],
-          "line": 160,
+          "line": 151,
           "range": [
-            160,
-            186
+            151,
+            170
+          ],
+          "async": false
+        },
+        {
+          "name": "_is_ignored",
+          "args": [
+            "fname",
+            "rel",
+            "ignore_files",
+            "ignore_patterns"
+          ],
+          "decorators": [],
+          "line": 173,
+          "range": [
+            173,
+            179
           ],
           "async": false
         },
@@ -746,10 +789,10 @@
             "score"
           ],
           "decorators": [],
-          "line": 193,
+          "line": 186,
           "range": [
-            193,
-            201
+            186,
+            193
           ],
           "async": false
         },
@@ -761,10 +804,91 @@
             "atlas"
           ],
           "decorators": [],
-          "line": 204,
+          "line": 196,
           "range": [
-            204,
-            268
+            196,
+            198
+          ],
+          "async": false
+        },
+        {
+          "name": "_summary_figures",
+          "args": [
+            "atlas"
+          ],
+          "decorators": [],
+          "line": 201,
+          "range": [
+            201,
+            215
+          ],
+          "async": false
+        },
+        {
+          "name": "_summary_table",
+          "args": [
+            "bundle",
+            "figures"
+          ],
+          "decorators": [],
+          "line": 218,
+          "range": [
+            218,
+            257
+          ],
+          "async": false
+        },
+        {
+          "name": "_orphan_color",
+          "args": [
+            "orphans",
+            "total_files"
+          ],
+          "decorators": [],
+          "line": 260,
+          "range": [
+            260,
+            263
+          ],
+          "async": false
+        },
+        {
+          "name": "_delta_value",
+          "args": [
+            "delta"
+          ],
+          "decorators": [],
+          "line": 266,
+          "range": [
+            266,
+            269
+          ],
+          "async": false
+        },
+        {
+          "name": "_reader_fallbacks",
+          "args": [
+            "scanner_tiers"
+          ],
+          "decorators": [],
+          "line": 272,
+          "range": [
+            272,
+            285
+          ],
+          "async": false
+        },
+        {
+          "name": "_print_reader_notice",
+          "args": [
+            "console",
+            "atlas"
+          ],
+          "decorators": [],
+          "line": 288,
+          "range": [
+            288,
+            302
           ],
           "async": false
         },
@@ -778,74 +902,15 @@
             "output"
           ],
           "decorators": [],
-          "line": 271,
+          "line": 305,
           "range": [
-            271,
-            302
+            305,
+            326
           ],
           "async": false
         }
       ],
       "classes": [
-        {
-          "name": "_PlainConsole",
-          "bases": [],
-          "decorators": [],
-          "methods": [
-            {
-              "name": "__init__",
-              "args": [
-                "self",
-                "quiet"
-              ],
-              "decorators": [],
-              "line": 62,
-              "range": [
-                62,
-                63
-              ],
-              "async": false
-            },
-            {
-              "name": "print",
-              "args": [
-                "self",
-                "*args",
-                "**kwargs"
-              ],
-              "decorators": [],
-              "line": 65,
-              "range": [
-                65,
-                72
-              ],
-              "async": false
-            },
-            {
-              "name": "rule",
-              "args": [
-                "self",
-                "title",
-                "**kwargs"
-              ],
-              "decorators": [],
-              "line": 74,
-              "range": [
-                74,
-                77
-              ],
-              "async": false
-            }
-          ],
-          "init_args": [
-            "quiet"
-          ],
-          "line": 57,
-          "range": [
-            57,
-            77
-          ]
-        },
         {
           "name": "_NullProgress",
           "bases": [],
@@ -857,10 +922,10 @@
                 "self"
               ],
               "decorators": [],
-              "line": 98,
+              "line": 56,
               "range": [
-                98,
-                99
+                56,
+                57
               ],
               "async": false
             },
@@ -871,10 +936,10 @@
                 "*a"
               ],
               "decorators": [],
-              "line": 101,
+              "line": 59,
               "range": [
-                101,
-                102
+                59,
+                60
               ],
               "async": false
             },
@@ -884,19 +949,19 @@
                 "self"
               ],
               "decorators": [],
-              "line": 104,
+              "line": 62,
               "range": [
-                104,
-                105
+                62,
+                63
               ],
               "async": false
             }
           ],
           "init_args": [],
-          "line": 97,
+          "line": 55,
           "range": [
-            97,
-            105
+            55,
+            63
           ]
         },
         {
@@ -913,10 +978,10 @@
                 "bundle"
               ],
               "decorators": [],
-              "line": 109,
+              "line": 67,
               "range": [
-                109,
-                126
+                67,
+                84
               ],
               "async": false
             },
@@ -926,10 +991,10 @@
                 "self"
               ],
               "decorators": [],
-              "line": 128,
+              "line": 86,
               "range": [
-                128,
-                135
+                86,
+                93
               ],
               "async": false
             },
@@ -940,10 +1005,10 @@
                 "*a"
               ],
               "decorators": [],
-              "line": 137,
+              "line": 95,
               "range": [
-                137,
-                138
+                95,
+                96
               ],
               "async": false
             },
@@ -953,10 +1018,10 @@
                 "self"
               ],
               "decorators": [],
-              "line": 140,
+              "line": 98,
               "range": [
-                140,
-                146
+                98,
+                104
               ],
               "async": false
             }
@@ -966,10 +1031,10 @@
             "console",
             "bundle"
           ],
-          "line": 108,
+          "line": 66,
           "range": [
-            108,
-            146
+            66,
+            104
           ]
         }
       ],
@@ -1042,7 +1107,35 @@
     },
     "compass/config_loader.py": {
       "language": "python",
-      "functions": [],
+      "functions": [
+        {
+          "name": "_fill_missing_fields",
+          "args": [
+            "config"
+          ],
+          "decorators": [],
+          "line": 24,
+          "range": [
+            24,
+            29
+          ],
+          "async": false
+        },
+        {
+          "name": "_combine",
+          "args": [
+            "base_value",
+            "value"
+          ],
+          "decorators": [],
+          "line": 32,
+          "range": [
+            32,
+            39
+          ],
+          "async": false
+        }
+      ],
       "classes": [
         {
           "name": "ConfigLoaderMixin",
@@ -1055,10 +1148,10 @@
                 "self"
               ],
               "decorators": [],
-              "line": 74,
+              "line": 50,
               "range": [
-                74,
-                85
+                50,
+                59
               ],
               "async": false
             },
@@ -1072,10 +1165,10 @@
               "decorators": [
                 "@classmethod"
               ],
-              "line": 88,
+              "line": 62,
               "range": [
-                88,
-                108
+                62,
+                76
               ],
               "async": false
             },
@@ -1085,10 +1178,10 @@
                 "self"
               ],
               "decorators": [],
-              "line": 110,
+              "line": 78,
               "range": [
-                110,
-                125
+                78,
+                87
               ],
               "async": false
             },
@@ -1098,10 +1191,10 @@
                 "self"
               ],
               "decorators": [],
-              "line": 127,
+              "line": 89,
               "range": [
-                127,
-                137
+                89,
+                98
               ],
               "async": false
             },
@@ -1111,10 +1204,10 @@
                 "self"
               ],
               "decorators": [],
-              "line": 139,
+              "line": 100,
               "range": [
-                139,
-                148
+                100,
+                109
               ],
               "async": false
             },
@@ -1126,10 +1219,10 @@
                 "local_config"
               ],
               "decorators": [],
-              "line": 150,
+              "line": 111,
               "range": [
-                150,
-                169
+                111,
+                123
               ],
               "async": false
             },
@@ -1142,10 +1235,10 @@
               "decorators": [
                 "@staticmethod"
               ],
-              "line": 172,
+              "line": 126,
               "range": [
-                172,
-                180
+                126,
+                134
               ],
               "async": false
             },
@@ -1159,10 +1252,10 @@
               "decorators": [
                 "@staticmethod"
               ],
-              "line": 183,
+              "line": 137,
               "range": [
-                183,
-                204
+                137,
+                148
               ],
               "async": false
             },
@@ -1172,32 +1265,121 @@
                 "self"
               ],
               "decorators": [],
-              "line": 206,
+              "line": 150,
               "range": [
-                206,
-                216
+                150,
+                155
               ],
               "async": false
             }
           ],
           "init_args": [],
-          "line": 61,
+          "line": 42,
           "range": [
-            61,
-            216
+            42,
+            155
           ]
         }
       ],
       "constants": [
         {
-          "name": "_SCHEMA_SECTIONS",
-          "kind": "tuple",
-          "line": 39
+          "name": "_EMPTY_BY_KIND",
+          "kind": "dict",
+          "line": 17
+        }
+      ]
+    },
+    "compass/config_schema.py": {
+      "language": "python",
+      "functions": [
+        {
+          "name": "field_names",
+          "args": [],
+          "decorators": [],
+          "line": 103,
+          "range": [
+            103,
+            104
+          ],
+          "async": false
         },
         {
-          "name": "_REMOVAL_KEYS",
+          "name": "kind_of",
+          "args": [
+            "name"
+          ],
+          "decorators": [],
+          "line": 107,
+          "range": [
+            107,
+            109
+          ],
+          "async": false
+        },
+        {
+          "name": "json_kind",
+          "args": [
+            "value"
+          ],
+          "decorators": [],
+          "line": 112,
+          "range": [
+            112,
+            125
+          ],
+          "async": false
+        },
+        {
+          "name": "matches_kind",
+          "args": [
+            "kind",
+            "value"
+          ],
+          "decorators": [],
+          "line": 128,
+          "range": [
+            128,
+            129
+          ],
+          "async": false
+        }
+      ],
+      "classes": [
+        {
+          "name": "Field",
+          "bases": [
+            "NamedTuple"
+          ],
+          "decorators": [],
+          "methods": [],
+          "init_args": [],
+          "line": 12,
+          "range": [
+            12,
+            15
+          ]
+        }
+      ],
+      "constants": [
+        {
+          "name": "FIELDS",
           "kind": "tuple",
-          "line": 54
+          "line": 18
+        },
+        {
+          "name": "REMOVAL_KEYS",
+          "kind": "tuple",
+          "line": 86
+        },
+        {
+          "name": "JSON_KIND_OF_FIELD_KIND",
+          "kind": "dict",
+          "line": 93
+        },
+        {
+          "name": "_BY_NAME",
+          "kind": null,
+          "line": 100
         }
       ]
     },
@@ -1283,10 +1465,10 @@
                 "progress_callback"
               ],
               "decorators": [],
-              "line": 81,
+              "line": 51,
               "range": [
-                81,
-                250
+                51,
+                156
               ],
               "async": false
             },
@@ -1296,10 +1478,10 @@
                 "self"
               ],
               "decorators": [],
-              "line": 255,
+              "line": 161,
               "range": [
-                255,
-                261
+                161,
+                162
               ],
               "async": false
             },
@@ -1309,10 +1491,10 @@
                 "self"
               ],
               "decorators": [],
-              "line": 263,
+              "line": 164,
               "range": [
-                263,
-                266
+                164,
+                166
               ],
               "async": false
             },
@@ -1322,10 +1504,10 @@
                 "self"
               ],
               "decorators": [],
-              "line": 268,
+              "line": 168,
               "range": [
-                268,
-                271
+                168,
+                170
               ],
               "async": false
             }
@@ -1337,10 +1519,10 @@
             "output_dir",
             "progress_callback"
           ],
-          "line": 61,
+          "line": 43,
           "range": [
-            61,
-            271
+            43,
+            170
           ]
         }
       ],
@@ -1348,7 +1530,7 @@
         {
           "name": "__all__",
           "kind": "list",
-          "line": 46
+          "line": 30
         }
       ]
     },
@@ -1865,10 +2047,10 @@
             "s"
           ],
           "decorators": [],
-          "line": 84,
+          "line": 83,
           "range": [
-            84,
-            85
+            83,
+            84
           ],
           "async": false
         },
@@ -1878,10 +2060,10 @@
             "rel_path"
           ],
           "decorators": [],
-          "line": 88,
+          "line": 87,
           "range": [
-            88,
-            92
+            87,
+            91
           ],
           "async": false
         },
@@ -1891,10 +2073,10 @@
             "cycles"
           ],
           "decorators": [],
-          "line": 95,
+          "line": 94,
           "range": [
-            95,
-            100
+            94,
+            99
           ],
           "async": false
         },
@@ -1905,10 +2087,10 @@
             "override"
           ],
           "decorators": [],
-          "line": 103,
+          "line": 102,
           "range": [
-            103,
-            115
+            102,
+            114
           ],
           "async": false
         },
@@ -1920,10 +2102,10 @@
             "cycle_set"
           ],
           "decorators": [],
-          "line": 118,
+          "line": 117,
           "range": [
-            118,
-            123
+            117,
+            122
           ],
           "async": false
         },
@@ -1933,10 +2115,10 @@
             "graph_config"
           ],
           "decorators": [],
-          "line": 126,
+          "line": 125,
           "range": [
-            126,
-            129
+            125,
+            128
           ],
           "async": false
         },
@@ -1946,10 +2128,10 @@
             "graph_config"
           ],
           "decorators": [],
-          "line": 132,
+          "line": 131,
           "range": [
-            132,
-            139
+            131,
+            138
           ],
           "async": false
         },
@@ -1965,10 +2147,10 @@
             "node_shapes"
           ],
           "decorators": [],
-          "line": 146,
+          "line": 145,
           "range": [
-            146,
-            171
+            145,
+            170
           ],
           "async": false
         },
@@ -1980,10 +2162,10 @@
             "node_shapes"
           ],
           "decorators": [],
-          "line": 174,
+          "line": 173,
           "range": [
-            174,
-            188
+            173,
+            187
           ],
           "async": false
         },
@@ -1994,10 +2176,10 @@
             "edge_colors"
           ],
           "decorators": [],
-          "line": 191,
+          "line": 190,
           "range": [
-            191,
-            208
+            190,
+            207
           ],
           "async": false
         },
@@ -2009,10 +2191,10 @@
             "node_colors"
           ],
           "decorators": [],
-          "line": 211,
+          "line": 210,
           "range": [
-            211,
-            243
+            210,
+            242
           ],
           "async": false
         },
@@ -2027,10 +2209,10 @@
             "graph_config"
           ],
           "decorators": [],
-          "line": 246,
+          "line": 245,
           "range": [
-            246,
-            289
+            245,
+            288
           ],
           "async": false
         },
@@ -2038,10 +2220,10 @@
           "name": "_load_template",
           "args": [],
           "decorators": [],
-          "line": 296,
+          "line": 295,
           "range": [
-            296,
-            307
+            295,
+            306
           ],
           "async": false
         },
@@ -2064,10 +2246,10 @@
             "entry_points"
           ],
           "decorators": [],
-          "line": 310,
+          "line": 309,
           "range": [
-            310,
-            409
+            309,
+            399
           ],
           "async": false
         },
@@ -2077,10 +2259,10 @@
             "text"
           ],
           "decorators": [],
-          "line": 416,
+          "line": 406,
           "range": [
-            416,
-            449
+            406,
+            439
           ],
           "async": false
         }
@@ -2133,19 +2315,14 @@
           "line": 72
         },
         {
-          "name": "_DEFAULT_ENTRY_POINT_SIZE_BOOST",
-          "kind": "int",
-          "line": 73
-        },
-        {
           "name": "_DEFAULT_ENTRY_POINT_LABEL_PREFIX",
           "kind": "str",
-          "line": 74
+          "line": 73
         },
         {
           "name": "_TEMPLATE_PATH",
           "kind": null,
-          "line": 77
+          "line": 76
         }
       ]
     },
@@ -3375,6 +3552,219 @@
         }
       ]
     },
+    "compass/requirements_check.py": {
+      "language": "python",
+      "functions": [
+        {
+          "name": "missing_requirements",
+          "args": [
+            "on_download"
+          ],
+          "decorators": [],
+          "line": 36,
+          "range": [
+            36,
+            51
+          ],
+          "async": false
+        },
+        {
+          "name": "_fetcher",
+          "args": [
+            "pack",
+            "missing"
+          ],
+          "decorators": [],
+          "line": 54,
+          "range": [
+            54,
+            63
+          ],
+          "async": false
+        },
+        {
+          "name": "_exc_text",
+          "args": [
+            "exc"
+          ],
+          "decorators": [],
+          "line": 66,
+          "range": [
+            66,
+            67
+          ],
+          "async": false
+        },
+        {
+          "name": "_missing_packages",
+          "args": [],
+          "decorators": [],
+          "line": 70,
+          "range": [
+            70,
+            75
+          ],
+          "async": false
+        },
+        {
+          "name": "_pack_names",
+          "args": [],
+          "decorators": [],
+          "line": 78,
+          "range": [
+            78,
+            84
+          ],
+          "async": false
+        },
+        {
+          "name": "_cached",
+          "args": [
+            "pack"
+          ],
+          "decorators": [],
+          "line": 87,
+          "range": [
+            87,
+            91
+          ],
+          "async": false
+        },
+        {
+          "name": "_download_silently",
+          "args": [
+            "names",
+            "fetch"
+          ],
+          "decorators": [],
+          "line": 94,
+          "range": [
+            94,
+            99
+          ],
+          "async": false
+        },
+        {
+          "name": "_check_grammars",
+          "args": [
+            "treesitter",
+            "pack",
+            "cached",
+            "missing"
+          ],
+          "decorators": [],
+          "line": 102,
+          "range": [
+            102,
+            113
+          ],
+          "async": false
+        },
+        {
+          "name": "_load_cause",
+          "args": [
+            "pack",
+            "name",
+            "error"
+          ],
+          "decorators": [],
+          "line": 116,
+          "range": [
+            116,
+            121
+          ],
+          "async": false
+        },
+        {
+          "name": "_append_once",
+          "args": [
+            "names",
+            "name"
+          ],
+          "decorators": [],
+          "line": 124,
+          "range": [
+            124,
+            126
+          ],
+          "async": false
+        },
+        {
+          "name": "describe_missing",
+          "args": [
+            "missing",
+            "compass_root"
+          ],
+          "decorators": [],
+          "line": 129,
+          "range": [
+            129,
+            153
+          ],
+          "async": false
+        },
+        {
+          "name": "_quoted",
+          "args": [
+            "names"
+          ],
+          "decorators": [],
+          "line": 156,
+          "range": [
+            156,
+            157
+          ],
+          "async": false
+        }
+      ],
+      "classes": [
+        {
+          "name": "Missing",
+          "bases": [],
+          "decorators": [
+            "@dataclass"
+          ],
+          "methods": [
+            {
+              "name": "__bool__",
+              "args": [
+                "self"
+              ],
+              "decorators": [],
+              "line": 32,
+              "range": [
+                32,
+                33
+              ],
+              "async": false
+            }
+          ],
+          "init_args": [],
+          "line": 25,
+          "range": [
+            25,
+            33
+          ]
+        }
+      ],
+      "constants": [
+        {
+          "name": "_REQUIRED_MODULES",
+          "kind": "tuple",
+          "line": 13
+        },
+        {
+          "name": "_PACK_OUT_OF_RANGE",
+          "kind": "str",
+          "line": 19
+        },
+        {
+          "name": "DownloadHook",
+          "kind": null,
+          "line": 21
+        }
+      ]
+    },
     "compass/scan_worker.py": {
       "language": "python",
       "functions": [
@@ -4048,10 +4438,34 @@
             "script_dir"
           ],
           "decorators": [],
-          "line": 161,
+          "line": 121,
           "range": [
-            161,
-            174
+            121,
+            123
+          ],
+          "async": false
+        },
+        {
+          "name": "render_local_help",
+          "args": [
+            "script_dir"
+          ],
+          "decorators": [],
+          "line": 126,
+          "range": [
+            126,
+            148
+          ],
+          "async": false
+        },
+        {
+          "name": "_fields_table",
+          "args": [],
+          "decorators": [],
+          "line": 151,
+          "range": [
+            151,
+            160
           ],
           "async": false
         },
@@ -4061,10 +4475,10 @@
             "map_dir"
           ],
           "decorators": [],
-          "line": 177,
+          "line": 163,
           "range": [
-            177,
-            185
+            163,
+            171
           ],
           "async": false
         },
@@ -4075,10 +4489,23 @@
             "script_dir"
           ],
           "decorators": [],
-          "line": 188,
+          "line": 174,
           "range": [
-            188,
-            202
+            174,
+            184
+          ],
+          "async": false
+        },
+        {
+          "name": "_read_text_or_none",
+          "args": [
+            "path"
+          ],
+          "decorators": [],
+          "line": 187,
+          "range": [
+            187,
+            191
           ],
           "async": false
         }
@@ -4088,37 +4515,47 @@
         {
           "name": "LOCAL_CONFIG_NAME",
           "kind": "str",
-          "line": 24
+          "line": 11
         },
         {
           "name": "LEGACY_LOCAL_CONFIG_NAME",
           "kind": "str",
-          "line": 25
+          "line": 12
         },
         {
           "name": "LOCAL_TEMPLATE_NAME",
           "kind": "str",
-          "line": 26
+          "line": 13
         },
         {
           "name": "LOCAL_HELP_NAME",
           "kind": "str",
-          "line": 27
+          "line": 14
         },
         {
           "name": "LOCAL_HELP_TEMPLATE",
           "kind": "str",
-          "line": 28
+          "line": 15
         },
         {
-          "name": "_EXAMPLE_WARNING",
+          "name": "HELP_FIELDS_MARKER",
           "kind": "str",
-          "line": 48
+          "line": 16
         },
         {
           "name": "_LOCAL_TEMPLATE",
           "kind": "dict",
-          "line": 56
+          "line": 19
+        },
+        {
+          "name": "LEGACY_EXAMPLES",
+          "kind": "dict",
+          "line": 33
+        },
+        {
+          "name": "_MERGE_BY_KIND",
+          "kind": "dict",
+          "line": 113
         }
       ]
     },
@@ -4131,10 +4568,10 @@
             "data"
           ],
           "decorators": [],
-          "line": 77,
+          "line": 34,
           "range": [
-            77,
-            82
+            34,
+            38
           ],
           "async": false
         },
@@ -4146,10 +4583,10 @@
             "max_distance"
           ],
           "decorators": [],
-          "line": 85,
+          "line": 41,
           "range": [
-            85,
-            98
+            41,
+            49
           ],
           "async": false
         },
@@ -4160,10 +4597,10 @@
             "b"
           ],
           "decorators": [],
-          "line": 101,
+          "line": 52,
           "range": [
-            101,
-            119
+            52,
+            70
           ],
           "async": false
         },
@@ -4174,10 +4611,50 @@
             "rel_posix"
           ],
           "decorators": [],
-          "line": 122,
+          "line": 73,
           "range": [
-            122,
-            128
+            73,
+            78
+          ],
+          "async": false
+        },
+        {
+          "name": "_dynamic_targets",
+          "args": [
+            "value"
+          ],
+          "decorators": [],
+          "line": 88,
+          "range": [
+            88,
+            94
+          ],
+          "async": false
+        },
+        {
+          "name": "_owner_path",
+          "args": [
+            "owner"
+          ],
+          "decorators": [],
+          "line": 97,
+          "range": [
+            97,
+            100
+          ],
+          "async": false
+        },
+        {
+          "name": "_owner_is_missing_file",
+          "args": [
+            "owner_posix",
+            "project_root"
+          ],
+          "decorators": [],
+          "line": 103,
+          "range": [
+            103,
+            105
           ],
           "async": false
         },
@@ -4188,10 +4665,10 @@
             "project_root"
           ],
           "decorators": [],
-          "line": 135,
+          "line": 108,
           "range": [
-            135,
-            171
+            108,
+            127
           ],
           "async": false
         },
@@ -4202,10 +4679,10 @@
             "merged_config"
           ],
           "decorators": [],
-          "line": 174,
+          "line": 130,
           "range": [
-            174,
-            202
+            130,
+            152
           ],
           "async": false
         },
@@ -4215,10 +4692,67 @@
             "local_config"
           ],
           "decorators": [],
-          "line": 205,
+          "line": 155,
           "range": [
-            205,
-            227
+            155,
+            174
+          ],
+          "async": false
+        },
+        {
+          "name": "_type_warning",
+          "args": [
+            "name",
+            "expected_kind",
+            "value"
+          ],
+          "decorators": [],
+          "line": 177,
+          "range": [
+            177,
+            181
+          ],
+          "async": false
+        },
+        {
+          "name": "_section_type_warnings",
+          "args": [
+            "name",
+            "local_section",
+            "merged_section"
+          ],
+          "decorators": [],
+          "line": 184,
+          "range": [
+            184,
+            194
+          ],
+          "async": false
+        },
+        {
+          "name": "_check_field_types",
+          "args": [
+            "local_config",
+            "merged_config"
+          ],
+          "decorators": [],
+          "line": 197,
+          "range": [
+            197,
+            211
+          ],
+          "async": false
+        },
+        {
+          "name": "_removal_type_warnings",
+          "args": [
+            "local_config"
+          ],
+          "decorators": [],
+          "line": 214,
+          "range": [
+            214,
+            223
           ],
           "async": false
         },
@@ -4228,10 +4762,10 @@
             "map_dir"
           ],
           "decorators": [],
-          "line": 230,
+          "line": 226,
           "range": [
-            230,
-            254
+            226,
+            245
           ],
           "async": false
         },
@@ -4241,10 +4775,10 @@
             "data"
           ],
           "decorators": [],
-          "line": 257,
+          "line": 248,
           "range": [
-            257,
-            282
+            248,
+            263
           ],
           "async": false
         },
@@ -4255,10 +4789,10 @@
             "default_template"
           ],
           "decorators": [],
-          "line": 285,
+          "line": 266,
           "range": [
-            285,
-            326
+            266,
+            287
           ],
           "async": false
         },
@@ -4272,10 +4806,10 @@
             "default_template"
           ],
           "decorators": [],
-          "line": 333,
+          "line": 294,
           "range": [
-            333,
-            360
+            294,
+            313
           ],
           "async": false
         }
@@ -4283,14 +4817,19 @@
       "classes": [],
       "constants": [
         {
-          "name": "_KNOWN_TOP_LEVEL_FIELDS",
-          "kind": "tuple",
-          "line": 50
-        },
-        {
           "name": "_IGNORED_PREFIXES",
           "kind": "tuple",
-          "line": 66
+          "line": 18
+        },
+        {
+          "name": "_JSON_KIND_WORDS",
+          "kind": "dict",
+          "line": 20
+        },
+        {
+          "name": "_OWNER_FILE_SUFFIXES",
+          "kind": "tuple",
+          "line": 85
         }
       ]
     },
@@ -5677,6 +6216,6 @@
     }
   },
   "warnings": [],
-  "elapsed_seconds": 0.172,
+  "elapsed_seconds": 0.183,
   "symbols_tier": "tree-sitter (enriquecido)"
 }

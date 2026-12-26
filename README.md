@@ -93,7 +93,7 @@ Corré `compass.py` con el intérprete en el que instalaste las dependencias: co
 |---|---|
 | `compass scan [ruta]` | Escanea el proyecto y escribe todas las salidas en `.map/`. Es el subcomando por defecto: `compass` o `compass <ruta>` sin subcomando hacen lo mismo. |
 | `compass symbols [ruta]` | Escribe `.map/symbols.json` con las funciones, clases y constantes de cada archivo. Es el único que lo genera. |
-| `compass init [ruta]` | Crea `.map/compass.local.json` y su ayuda, `.map/compass.local.md`, si faltan. No pisa los que existen. `scan` también los crea en su primera corrida. |
+| `compass init [ruta]` | Crea `.map/compass.local.json` si falta, y nunca lo pisa. Escribe su ayuda, `.map/compass.local.md`, si falta o si difiere de la de esta versión de Compass. Lo que muestra de la ayuda dice "creado" o "ya existía", aunque la haya reescrito. `scan` hace lo mismo en cada corrida. |
 | `compass graph [ruta]` | Vuelve a escribir `graph.html` desde el `atlas.json` y el `connectivity.dot` que ya están, sin escanear. Dibuja menos que `scan`: ver [Límites conocidos](#límites-conocidos). |
 | `compass --version` | Muestra la versión. |
 
@@ -153,7 +153,7 @@ En PHP, JavaScript, TypeScript, HTML y CSS, `regex`, `html-regex` y `none` salen
 
 ## Qué genera: la carpeta `.map/`
 
-`compass scan` escribe todo en `.map/` dentro del proyecto. Cada corrida pisa lo que escribió la anterior, salvo `feedback.log` y `history/`, que acumulan, y `compass.local.json` y su ayuda, que Compass crea si faltan y nunca pisa: son la config del proyecto y se editan a mano.
+`compass scan` escribe todo en `.map/` dentro del proyecto. Cada corrida pisa lo que escribió la anterior, salvo `feedback.log` y `history/`, que acumulan, y `compass.local.json`, que Compass crea si falta y nunca pisa: es la config del proyecto y se edita a mano. Su ayuda, `compass.local.md`, la escribe Compass, y la vuelve a escribir cuando difiere de la de su versión.
 
 El `.map/` de este repo es la salida de Compass corrido sobre su propio código: sirve de ejemplo de cada archivo.
 
@@ -166,7 +166,7 @@ El `.map/` de este repo es la salida de Compass corrido sobre su propio código:
 | `feedback.log` | Una entrada por corrida, la última arriba: salud estructural, puntaje, archivos, ciclos y la diferencia con la corrida anterior. |
 | `history/` | Una copia de `atlas.json` por corrida, `AAAAMMDD_HHMM_<proyecto>.json`. Se conservan las últimas (el tope es `compass/metrics.py::HISTORY_MAX_ENTRIES`); la comparación con la corrida anterior sale de acá. |
 | `fingerprints.json` | La caché: el hash de cada archivo y lo que dio. Un archivo que no cambió no se vuelve a leer. Se descarta sola si cambia el archivo, la config combinada o el lector de su lenguaje; un cambio en el código de Compass no la descarta, y para eso está `--full`. |
-| `compass.local.json`, `compass.local.md` | La config del proyecto y su ayuda (ver [Configuración](#configuración)). |
+| `compass.local.json`, `compass.local.md` | La config del proyecto, que se edita a mano, y su ayuda, que escribe Compass (ver [Configuración](#configuración)). |
 | `symbols.json` | Las funciones, clases y constantes de cada archivo. Solo lo escribe `compass symbols`. |
 
 Todo `.map/` se vuelve a generar corriendo Compass, salvo `compass.local.json` y lo que acumulan `feedback.log` y `history/`. Si versionás `.map/` en un repo público, mirá antes la fila de rutas absolutas en [Límites conocidos](#límites-conocidos).
@@ -217,7 +217,7 @@ La leyenda, arriba a la izquierda, explica los colores:
 
 - **Conectado:** un archivo con aristas.
 - **Hub:** un archivo al que le llegan muchas aristas (el umbral está en la leyenda). Suele ser el centro de algo.
-- **Entry point:** borde dorado y nodo más grande. Es un buen lugar para empezar a leer.
+- **Entry point:** borde dorado. Es un buen lugar para empezar a leer.
 - **Ambiguo:** Compass no encontró quién lo usa. No quiere decir que esté muerto (ver abajo).
 - **Huérfano:** coincide con un patrón de descarte, como `.bak` o `_old`.
 - **En ciclo:** participa de un ciclo de dependencias.
@@ -270,7 +270,7 @@ Compass da dos números, y ninguno es el objetivo del mapa: describen su forma.
 | `dead_exports` | La proporción de archivos que no son "export muerto". Es una aproximación: Compass no lee qué exporta cada archivo. Cuenta los archivos que tienen aristas de salida y ninguna de entrada, y entre ellos caen también los entry points, como el script principal que nadie importa, y los declarados en `dynamic_deps`. |
 | `external_deps` | La proporción de aristas que no van a un externo. |
 
-Los pesos están en `mapper_config.json` § `scoring_weights.health_weights`, y la config del proyecto los puede cambiar. Si al cambio le falta una dimensión o los pesos no suman 1, Compass usa los pesos por defecto y lo avisa en `audit.warnings`. Los ciclos se reportan en `cycles` y no restan puntaje: un ciclo es información de arquitectura, no un defecto en sí.
+Los pesos están en `mapper_config.json` § `scoring_weights.health_weights`. La config del proyecto los puede cambiar: los que no nombra salen de la base. Si después de combinarlos falta una dimensión o no suman 1, Compass usa los pesos por defecto y lo avisa en `audit.warnings`. Los ciclos se reportan en `cycles` y no restan puntaje: un ciclo es información de arquitectura, no un defecto en sí.
 
 **Salud estructural** (`audit.structural_health`, en porcentaje) es la proporción de archivos "relevantes": los que tienen al menos una arista de salida o coinciden con un patrón `inbound` de la config. Los `.js` y `.css` cuentan siempre como relevantes. No mide si el archivo se usa: uno que otros importan y que no importa nada cuenta como no relevante. Que esta métrica se corrija, se reemplace o salga está en evaluación (ver [Límites conocidos](#límites-conocidos)).
 
@@ -313,7 +313,7 @@ Las referencias a imágenes, fuentes y otros binarios no dan aristas: quedan en 
 ### Dónde vive
 
 - **`mapper_config.json`**, en la carpeta de Compass: la config de base, para todos los proyectos. Trae los patrones por lenguaje, los marcadores de stack, los servicios externos conocidos, las funciones de WordPress y lo que se ignora. Con `-c`, `scan` usa otra en su lugar.
-- **`.map/compass.local.json`**, en cada proyecto: lo propio de ese proyecto. Se crea casi vacío en la primera corrida, con bloques `_example_*` de referencia que Compass no lee. La ayuda de cada campo está en `.map/compass.local.md`, al lado; hoy tiene textos que no son ciertos (ver [Límites conocidos](#límites-conocidos)).
+- **`.map/compass.local.json`**, en cada proyecto: lo propio de ese proyecto. Se crea en la primera corrida con los campos más usados, vacíos. La ayuda de cada campo, con su sintaxis y sus ejemplos, está en `.map/compass.local.md`, al lado: la escribe Compass, y la actualiza cuando difiere de la de su versión. Un `compass.local.json` creado por una versión anterior trae bloques `_example_*`, que Compass no lee y se pueden borrar.
 
 Lo que vale para todo proyecto de un lenguaje está además en el código, en `compass/defaults.py`: los cargadores de archivos de Python, el lector tree-sitter de cada lenguaje, los patrones de huérfano y las extensiones de plantilla que llevan HTML. La config los extiende y no los puede quitar, salvo el lector tree-sitter de un lenguaje, que se puede apagar.
 
@@ -324,13 +324,12 @@ Un `.map/mapper_config.json` en el proyecto es el formato viejo: Compass lo lee 
 La config del proyecto se suma a la de base, no la reemplaza, para no tener que copiar la base en cada proyecto:
 
 - Una entrada de `definitions` con el mismo `name` que una de base la reemplaza entera; una con `name` nuevo se agrega.
-- En las demás secciones, las listas se suman sin repetir, los diccionarios se combinan en un nivel (la clave del proyecto pisa la misma clave de la base) y los valores sueltos se pisan.
-- En `basal_rules`, `asset_extensions_remove`, `ignore_patterns_remove` e `ignore_files_remove` restan de la lista de base. `ignore_folders` no tiene `_remove` en `scan`: para escanear una carpeta que la base excluye, como `tests`, hay que pasar otra config de base con `-c`.
+- En los demás campos, las listas se suman sin repetir, los diccionarios se combinan clave por clave, y cada valor otra vez por su tipo: en una entrada de `loader_calls` con el mismo nombre que una de la base, la clave del proyecto pisa la misma clave de la base y las demás quedan. Los valores sueltos se pisan. Vale para todos los campos que lee Compass, también `loader_calls`, `path_functions`, `orphan_patterns` y `html_bearing_extensions`: declarar uno propio no hace perder los de base.
+- `_remove` funciona hoy en `basal_rules`: `asset_extensions_remove`, `ignore_folders_remove`, `ignore_patterns_remove` e `ignore_files_remove` restan de la lista de base. Con `"ignore_folders_remove": ["tests"]`, por ejemplo, se escanean las carpetas `tests`, que la base excluye. Uno que no es una lista se ignora y se avisa.
+- Un valor con otro tipo que el que espera Compass se ignora, queda el de base y Compass lo avisa. En el primer nivel se compara con el tipo del campo: una lista en `loader_calls`, que es un diccionario, no se usa. Dentro de un campo, con el tipo de la misma clave en la base: un texto en `basal_rules.ignore_folders`, que en la base es una lista, no se usa. Una clave que la base no tiene entra como viene.
 - Una clave que empieza con `_` se ignora.
 
-Hoy `loader_calls`, `path_functions`, `orphan_patterns` y `html_bearing_extensions` no se suman: la del proyecto reemplaza entera la de base. Para sumar un `loader_calls` propio, copiá también los de base. La validación avisa "campo desconocido" por esas cuatro claves, y por `http_loaders` y `external_include_stdlib`, aunque se usan (ver [Límites conocidos](#límites-conocidos)).
-
-Al final de cada `scan`, Compass revisa `compass.local.json` y avisa en `CONFIG WARNINGS` y en `audit.warnings`, sin cortar la corrida: rutas de `dynamic_deps` que no existen, un `stack` de `definitions` que no está en `stack_markers`, claves desconocidas, archivos del formato viejo en `.map/`, y un bloque `_example_*` editado creyendo que era el campo activo.
+Al final de cada `scan`, Compass revisa `compass.local.json` y avisa en `CONFIG WARNINGS` y en `audit.warnings`, sin cortar la corrida: rutas de `dynamic_deps` que no existen, un `stack` de `definitions` que no está en `stack_markers`, claves desconocidas, un valor con otro tipo que el que espera Compass, en el primer nivel o dentro de un campo, archivos del formato viejo en `.map/`, y un bloque `_example_*` editado creyendo que era el campo activo.
 
 ### Lo que más se usa
 
@@ -349,17 +348,21 @@ Al final de cada `scan`, Compass revisa `compass.local.json` y avisa en `CONFIG 
 | `scoring_weights.health_weights` | Los pesos del puntaje. |
 | `language_grammars` | Apagar tree-sitter en un lenguaje (ver abajo). |
 | `external_include_stdlib` | `true` para dibujar la librería estándar de Python como externos `stdlib`. |
+| `loader_calls` | Funciones propias que cargan un archivo por su ruta, como las de WordPress que trae la base: qué argumento lleva la ruta (`arg`), su extensión por defecto (`ext_default`), el lenguaje del archivo que llama (`language`, sin el cual la llamada no se busca) y el tipo de arista (`edge_type`). La sintaxis completa está en `.map/compass.local.md`. |
+| `path_functions` | Funciones que devuelven una carpeta conocida, como `get_template_directory_uri`, para resolver las rutas que las usan: el valor es `{theme_root}`, `{plugins_root}` o `{source_dir}`. |
+| `orphan_patterns` | Extensiones (`extensions`), finales de nombre (`name_suffixes`) y carpetas (`folder_segments`) que marcan un archivo como `orphan`, sumados a los de `compass/defaults.py`. |
+| `html_bearing_extensions` | Extensiones de plantilla que además se leen como HTML, sumadas a las de `compass/defaults.py`. La extensión tiene que estar también en `basal_rules.text_extensions`. |
 
 ### Un patrón propio
 
 Una entrada de `definitions` tiene:
 
 - `name`: único. Si coincide con uno de base, lo reemplaza entero; para sumar patrones a un lenguaje, usá un `name` nuevo.
-- `language` (o `languages`): los patrones solo corren sobre archivos de ese lenguaje.
+- `language` (o `languages`): los patrones solo corren sobre archivos de ese lenguaje. Sin ninguno de los dos, corren sobre todos.
 - `patterns.outbound`: expresiones regulares con un grupo de captura; el grupo es la ruta del destino. Un patrón que no compila o que no tiene grupo se descarta sin aviso.
 - `patterns.inbound`: expresiones regulares sin grupo; una coincidencia va a `connectivity.inbound`, cuenta para `identities` y marca el archivo como relevante.
 - `stack` (opcional): limita los patrones `inbound` a los archivos de ese stack.
-- `tier` (opcional): si está, tiene que ser `regex_fallback`; con otro valor, la entrada no se usa.
+- `tier` (opcional): si está, tiene que ser `regex_fallback`; con otro valor, sus patrones `outbound` no se usan.
 
 Los patrones `outbound` los usa solo el lector regex. Con tree-sitter activo para un lenguaje, los de ese lenguaje no corren, y los lectores de Python, HTML y CSS no los usan nunca. Para que un patrón propio de PHP, JavaScript o TypeScript cuente con tree-sitter instalado, hoy hay que apagar tree-sitter para ese lenguaje (ver [Límites conocidos](#límites-conocidos)).
 
@@ -427,9 +430,7 @@ Está implementado, y nadie lo vio en el grafo de una corrida sobre un proyecto 
 |---|---|---|
 | Los patrones `outbound` propios de `definitions` no corren con tree-sitter, y los lectores de Python, HTML y CSS no los usan nunca. | Apagar tree-sitter para ese lenguaje con `language_grammars`. | FIX049 |
 | Un patrón `outbound` que no compila o que no tiene grupo de captura se descarta sin aviso. | Probar el patrón antes de sumarlo. | FIX042 |
-| `loader_calls`, `path_functions`, `orphan_patterns` y `html_bearing_extensions` del proyecto reemplazan enteras las de base; la validación avisa "campo desconocido" por esas claves y por `http_loaders` y `external_include_stdlib`, aunque se usan; e `ignore_folders` no tiene `_remove` en `scan`. | Copiar también los de base; ignorar esos avisos; para `ignore_folders`, otra config de base con `-c`. | FIX046 |
 | `"language_grammars": {"css": "regex"}` deja a CSS sin lector. | No apagar tree-sitter para CSS. | CSSFB-001 |
-| `.map/compass.local.md` tiene textos que no son ciertos: dice que lo declarado en `dynamic_deps` sale con `orphan_reason`, y sale con `tier: "dynamic"`; y dice que son cinco los campos que se leen. Además, un proyecto conserva la ayuda de la versión con que se creó. | Tomar este README como referencia. | DOC059 |
 
 ### La línea de comandos y las salidas
 

@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "generated_at": "2026-11-30 00:29:11",
-  "config_fingerprint": "e9ed4353ae0fd2b37a2f23679208d3715e3674e8cbc6731fd1c79a669d80d823",
+  "generated_at": "2026-12-23 20:14:03",
+  "config_fingerprint": "4be83f2a7c4bc4158cd5b8323f9313ba621501c3fe59a3db038cb270f22c682c",
   "files": {
     "architect_compass.py": {
       "fingerprint": "ea633eceb01e0eb48d45c9294b156191e109781dff2f19ca7d98cb7138542971",
@@ -63,19 +63,6 @@
       "metadata_assets": [],
       "metadata_filtered_refs": []
     },
-    "cli_roadmap.html": {
-      "fingerprint": "3abdcb393ef52294985ea1a46df98ff71a15da7361b664e443a6ab474a855a98",
-      "scanner_tier": "tree-sitter-pack",
-      "outbound_targets": [],
-      "inbound_patterns": [],
-      "tech_scores": {},
-      "is_relevant": false,
-      "stack": "AI-Agent-Framework",
-      "metadata_calls": [],
-      "edge_types": {},
-      "metadata_assets": [],
-      "metadata_filtered_refs": []
-    },
     "compass.py": {
       "fingerprint": "0bb2f15466064ff08e392909d3eca550df55bbcbe2dce57152308bf8c53b38f8",
       "scanner_tier": "ast",
@@ -96,7 +83,7 @@
       "metadata_filtered_refs": []
     },
     "mapper_config.json": {
-      "fingerprint": "508efaab0a6cb3d9e9c90e0d36d9a901819a532b9ad634c09a45b8427fb93bbd",
+      "fingerprint": "e7b0904a8cfc149fef496bc6f8a9656994e5f01bae499e5aa52fbf9cb57a6d89",
       "scanner_tier": null,
       "outbound_targets": [],
       "inbound_patterns": [],
@@ -109,7 +96,7 @@
       "metadata_filtered_refs": []
     },
     "compass/cli.py": {
-      "fingerprint": "2dae3c08a634f00ea42e5e84af260ac51ad1a92324d4b4695644184346bbf5b0",
+      "fingerprint": "2edd3a6c4bcfbba886b9ea61b544f48dbd8408a66bd21a836e486b79a1eb9098",
       "scanner_tier": "ast",
       "outbound_targets": [
         "compass/__init__.py",
@@ -118,13 +105,16 @@
         "compass/cli_ui.py",
         "compass/cli_ui.py",
         "compass/cli_ui.py",
+        "compass/cli_ui.py",
+        "compass/cli_ui.py",
+        "compass/requirements_check.py",
+        "compass/requirements_check.py",
         "compass/core.py",
         "compass/template_io.py",
         "compass/template_io.py",
         "compass/template_io.py",
         "compass/graph_emitter.py",
-        "architect_symbols.py",
-        "compass/symbols_treesitter.py"
+        "architect_symbols.py"
       ],
       "inbound_patterns": [],
       "tech_scores": {},
@@ -149,19 +139,22 @@
       "edge_types": {
         "compass/__init__.py": "import",
         "compass/cli_ui.py": "import",
+        "compass/requirements_check.py": "import",
         "compass/core.py": "import",
         "compass/template_io.py": "import",
         "compass/graph_emitter.py": "import",
-        "architect_symbols.py": "import",
-        "compass/symbols_treesitter.py": "import"
+        "architect_symbols.py": "import"
       },
       "metadata_assets": [],
       "metadata_filtered_refs": []
     },
     "compass/cli_ui.py": {
-      "fingerprint": "ccce35ce7d19171affc1f114fd987a60bb4eda97d1a34684c62786987577b518",
+      "fingerprint": "ed2e98975f6926d6d47def4e159c82f22dde4db67d99c38ddc6f4ee9583ccde2",
       "scanner_tier": "ast",
       "outbound_targets": [
+        "compass/defaults.py",
+        "[EXTERNAL:rich]",
+        "[EXTERNAL:rich]",
         "[EXTERNAL:rich]",
         "[EXTERNAL:rich]",
         "[EXTERNAL:rich]",
@@ -178,14 +171,16 @@
         "__future__:annotations",
         "fnmatch",
         "os",
-        "re",
         "pathlib:Path",
         "typing:Any",
         "typing:Callable",
         "typing:Dict",
-        "typing:Optional"
+        "typing:List",
+        "typing:Optional",
+        "typing:Tuple"
       ],
       "edge_types": {
+        "compass/defaults.py": "import",
         "[EXTERNAL:rich]": "import"
       },
       "metadata_assets": [],
@@ -205,9 +200,14 @@
       "metadata_filtered_refs": []
     },
     "compass/config_loader.py": {
-      "fingerprint": "0b094eb84286110b0ae527ba0226897a1312a7c87017e2873631f689df70f162",
+      "fingerprint": "6618387d868d503d742b729d5fd13ebd4a3a64ebf10e5097255155760e4266d6",
       "scanner_tier": "ast",
       "outbound_targets": [
+        "compass/config_schema.py",
+        "compass/config_schema.py",
+        "compass/config_schema.py",
+        "compass/config_schema.py",
+        "compass/config_schema.py",
         "compass/template_io.py",
         "compass/template_io.py"
       ],
@@ -216,12 +216,32 @@
       "is_relevant": true,
       "stack": "AI-Agent-Framework",
       "metadata_calls": [
+        "__future__:annotations",
         "hashlib",
-        "json"
+        "json",
+        "pathlib:Path",
+        "typing:Any"
       ],
       "edge_types": {
+        "compass/config_schema.py": "import",
         "compass/template_io.py": "import"
       },
+      "metadata_assets": [],
+      "metadata_filtered_refs": []
+    },
+    "compass/config_schema.py": {
+      "fingerprint": "8a6fc5e66c7009e3d70fbdf2bceea033b186bcf676c26c1426ed9ff622574312",
+      "scanner_tier": "ast",
+      "outbound_targets": [],
+      "inbound_patterns": [],
+      "tech_scores": {},
+      "is_relevant": false,
+      "stack": "AI-Agent-Framework",
+      "metadata_calls": [
+        "__future__:annotations",
+        "typing:NamedTuple"
+      ],
+      "edge_types": {},
       "metadata_assets": [],
       "metadata_filtered_refs": []
     },
@@ -245,7 +265,7 @@
       "metadata_filtered_refs": []
     },
     "compass/core.py": {
-      "fingerprint": "4f5787b9a50547974cc774640a40bc11e31056115845f3cd5357e62d24d66f36",
+      "fingerprint": "5944bbfd7f8191c4df0c474dd4f654dd5385085e7763add6c3ac4ca3b063ba53",
       "scanner_tier": "ast",
       "outbound_targets": [
         "compass/config_loader.py",
@@ -259,7 +279,6 @@
         "compass/scan_worker.py",
         "compass/scanners/base.py",
         "compass/stack_detector.py",
-        "compass/template_io.py",
         "compass/template_io.py",
         "compass/template_io.py",
         "compass/template_io.py",
@@ -408,7 +427,7 @@
       "metadata_filtered_refs": []
     },
     "compass/graph_emitter.py": {
-      "fingerprint": "b67a789de1d1727b49d3eb3715dff38c4887d8381700c9b64bc1da9ce5f80fe2",
+      "fingerprint": "5bb7b7f647e1147bec89fdb51a64546d871b7507664e2e35b40e4fca679807da",
       "scanner_tier": "ast",
       "outbound_targets": [
         "compass/templates/graph.html.tpl",
@@ -547,6 +566,37 @@
       "metadata_assets": [],
       "metadata_filtered_refs": []
     },
+    "compass/requirements_check.py": {
+      "fingerprint": "2b603772fdac112071c6d647bdb327059bb6d504287fe1f53458e265d8ba4dee",
+      "scanner_tier": "ast",
+      "outbound_targets": [
+        "compass/defaults.py",
+        "compass/scanners/treesitter.py",
+        "compass/scanners/treesitter.py"
+      ],
+      "inbound_patterns": [],
+      "tech_scores": {},
+      "is_relevant": true,
+      "stack": "AI-Agent-Framework",
+      "metadata_calls": [
+        "__future__:annotations",
+        "importlib.util",
+        "sys",
+        "dataclasses:dataclass",
+        "dataclasses:field",
+        "pathlib:Path",
+        "typing:Callable",
+        "typing:List",
+        "typing:Optional",
+        "typing:Set"
+      ],
+      "edge_types": {
+        "compass/defaults.py": "import",
+        "compass/scanners/treesitter.py": "import"
+      },
+      "metadata_assets": [],
+      "metadata_filtered_refs": []
+    },
     "compass/scan_worker.py": {
       "fingerprint": "5aed6093a830d8dc6d8a776b57cf35aa655f8d739e340bd0925b71c11c50a2cb",
       "scanner_tier": "ast",
@@ -631,34 +681,50 @@
       "metadata_filtered_refs": []
     },
     "compass/template_io.py": {
-      "fingerprint": "5ab80eb044076c88cfcf95bf4b7e5eb1feeee7928caec5dfec559a88ca21db6e",
+      "fingerprint": "71d3863e4f32df413bc6723c7be161d71f69d65a92ab7d1c3dc996c5d5613cf0",
       "scanner_tier": "ast",
-      "outbound_targets": [],
-      "inbound_patterns": [],
-      "tech_scores": {},
-      "is_relevant": false,
-      "stack": "AI-Agent-Framework",
-      "metadata_calls": [
-        "json"
+      "outbound_targets": [
+        "compass/config_schema.py"
       ],
-      "edge_types": {},
-      "metadata_assets": [],
-      "metadata_filtered_refs": []
-    },
-    "compass/validation.py": {
-      "fingerprint": "a41e8b7fe59f115bcb3e6ed9f28793f0d98d8051c90b1ac137a3e58aa231c592",
-      "scanner_tier": "ast",
-      "outbound_targets": [],
       "inbound_patterns": [],
       "tech_scores": {},
-      "is_relevant": false,
+      "is_relevant": true,
       "stack": "AI-Agent-Framework",
       "metadata_calls": [
         "__future__:annotations",
         "json",
         "pathlib:Path"
       ],
-      "edge_types": {},
+      "edge_types": {
+        "compass/config_schema.py": "import"
+      },
+      "metadata_assets": [],
+      "metadata_filtered_refs": []
+    },
+    "compass/validation.py": {
+      "fingerprint": "8fa5a70a8b6d57ebb84d041ed6a5f75efdf87e19f2df4f17940e9413861ba528",
+      "scanner_tier": "ast",
+      "outbound_targets": [
+        "compass/config_schema.py",
+        "compass/config_schema.py",
+        "compass/config_schema.py",
+        "compass/config_schema.py",
+        "compass/config_schema.py",
+        "compass/template_io.py"
+      ],
+      "inbound_patterns": [],
+      "tech_scores": {},
+      "is_relevant": true,
+      "stack": "AI-Agent-Framework",
+      "metadata_calls": [
+        "__future__:annotations",
+        "json",
+        "pathlib:Path"
+      ],
+      "edge_types": {
+        "compass/config_schema.py": "import",
+        "compass/template_io.py": "import"
+      },
       "metadata_assets": [],
       "metadata_filtered_refs": []
     },

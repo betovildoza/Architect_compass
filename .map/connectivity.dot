@@ -4,6 +4,13 @@ digraph G {
     graph [fontname="Arial", fontsize=12, labelloc="t", label="Architect's Compass — Connectivity Graph"];
     node [style="rounded,filled", fontname="Arial", fontsize=10];
     edge [arrowsize=0.7];
+    subgraph "cluster__map" {
+        label=".map";
+        style="rounded,filled";
+        fillcolor="#fafafa"; color="#cccccc";
+        fontname="Arial"; fontsize=11;
+        ".map/compass.local.json" [shape=box, fillcolor="#f5f5f5", color="#333333"];
+    }
     subgraph "cluster_<root>" {
         label="<root>";
         style="rounded,filled";
@@ -24,6 +31,7 @@ digraph G {
         "compass/cli_ui.py" [shape=box, fillcolor="#f5f5f5", color="#333333"];
         "compass/comment_filter.py" [shape=box, fillcolor="#f5f5f5", color="#333333"];
         "compass/config_loader.py" [shape=box, fillcolor="#f5f5f5", color="#333333"];
+        "compass/config_schema.py" [shape=box, fillcolor="#f5f5f5", color="#333333"];
         "compass/consolidator.py" [shape=box, fillcolor="#f5f5f5", color="#333333"];
         "compass/core.py" [shape=box, fillcolor="#f5f5f5", color="#333333"];
         "compass/dashboard_detector.py" [shape=box, fillcolor="#f5f5f5", color="#333333"];
@@ -37,6 +45,7 @@ digraph G {
         "compass/outbound_resolver.py" [shape=box, fillcolor="#f5f5f5", color="#333333"];
         "compass/path_resolver.py" [shape=box, fillcolor="#f5f5f5", color="#333333"];
         "compass/pipeline.py" [shape=box, fillcolor="#f5f5f5", color="#333333"];
+        "compass/requirements_check.py" [shape=box, fillcolor="#f5f5f5", color="#333333"];
         "compass/scan_worker.py" [shape=box, fillcolor="#f5f5f5", color="#333333"];
         "compass/scanners/__init__.py" [shape=box, fillcolor="#f5f5f5", color="#333333"];
         "compass/scanners/base.py" [shape=box, fillcolor="#f5f5f5", color="#333333"];
@@ -50,6 +59,7 @@ digraph G {
         "compass/stdlib_filter.py" [shape=box, fillcolor="#f5f5f5", color="#333333"];
         "compass/symbols_treesitter.py" [shape=box, fillcolor="#f5f5f5", color="#333333"];
         "compass/template_io.py" [shape=box, fillcolor="#f5f5f5", color="#333333"];
+        "compass/templates/graph.html.tpl" [shape=box, fillcolor="#f5f5f5", color="#333333"];
         "compass/validation.py" [shape=box, fillcolor="#f5f5f5", color="#333333"];
         "compass/wordpress_detector.py" [shape=box, fillcolor="#f5f5f5", color="#333333"];
     }
@@ -69,9 +79,11 @@ digraph G {
     "compass/cli.py" -> "compass/cli_ui.py" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
     "compass/cli.py" -> "compass/core.py" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
     "compass/cli.py" -> "compass/graph_emitter.py" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
-    "compass/cli.py" -> "compass/symbols_treesitter.py" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
+    "compass/cli.py" -> "compass/requirements_check.py" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
     "compass/cli.py" -> "compass/template_io.py" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
     "compass/cli_ui.py" -> "[EXTERNAL:rich]" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
+    "compass/cli_ui.py" -> "compass/defaults.py" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
+    "compass/config_loader.py" -> "compass/config_schema.py" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
     "compass/config_loader.py" -> "compass/template_io.py" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
     "compass/consolidator.py" -> "compass/stdlib_filter.py" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
     "compass/core.py" -> "compass/config_loader.py" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
@@ -101,6 +113,8 @@ digraph G {
     "compass/pipeline.py" -> "compass/orphan_classifier.py" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
     "compass/pipeline.py" -> "compass/scanners/__init__.py" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
     "compass/pipeline.py" -> "compass/stack_detector.py" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
+    "compass/requirements_check.py" -> "compass/defaults.py" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
+    "compass/requirements_check.py" -> "compass/scanners/treesitter.py" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
     "compass/scan_worker.py" -> "compass/defaults.py" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
     "compass/scan_worker.py" -> "compass/pipeline.py" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
     "compass/scan_worker.py" -> "compass/scanners/__init__.py" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
@@ -132,6 +146,9 @@ digraph G {
     "compass/scanners/treesitter.py" -> "compass/scanners/base.py" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
     "compass/scanners/treesitter.py" -> "compass/scanners/regex_fallback.py" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
     "compass/symbols_treesitter.py" -> "compass/scanners/treesitter.py" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
+    "compass/template_io.py" -> "compass/config_schema.py" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
+    "compass/validation.py" -> "compass/config_schema.py" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
+    "compass/validation.py" -> "compass/template_io.py" [label="import", color="#1f7a1f", fontname="Arial", fontsize=9];
     subgraph "cluster_legend" {
         label="Leyenda"; style="rounded,filled";
         fillcolor="#ffffff"; color="#999999";
